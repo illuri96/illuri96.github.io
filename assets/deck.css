@@ -1,0 +1,148 @@
+/* Shared slide-deck styling for project case-study pages */
+:root {
+  --bg:        #0d1117;
+  --bg2:       #161b22;
+  --bg3:       #1c2333;
+  --border:    #30363d;
+  --text:      #e6edf3;
+  --text2:     #8b949e;
+  --text3:     #58a6ff;
+  --charter:   #2563eb;  --charter-bg:#0c1a3a;
+  --wf:        #dc2626;  --wf-bg:     #2d0a0a;
+  --vg:        #7c3aed;  --vg-bg:     #1a0d2e;
+  --play:      #059669;  --play-bg:   #042818;
+  --agent:     #c026d3;  --agent-bg:  #2a0a2a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+a { color: var(--text3); }
+
+/* ═══ CHROME ═══ */
+.deck-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 22px;
+  background: rgba(13,17,23,0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.deck-bar a.back { color: var(--text2); font-weight: 500; }
+.deck-bar a.back:hover { color: var(--text3); }
+.deck-bar .counter { color: var(--text2); font-variant-numeric: tabular-nums; }
+
+.deck { position: relative; height: 100vh; padding-top: 46px; }
+
+.slide {
+  display: none;
+  height: calc(100vh - 46px - 54px);
+  overflow-y: auto;
+  padding: 34px 60px 24px;
+}
+.slide.active { display: block; animation: fadeUp .35s ease; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.slide-inner { max-width: 880px; margin: 0 auto; }
+
+.eyebrow { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text2); margin-bottom: 10px; }
+.slide h2 { font-size: 24px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+.slide h2 .accent { color: var(--c2, var(--text3)); }
+
+/* ═══ NAV CONTROLS ═══ */
+.deck-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+  height: 54px;
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  background: rgba(13,17,23,0.9);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--border);
+}
+.deck-nav button {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg2); color: var(--text);
+  font-size: 16px; cursor: pointer; transition: all .15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.deck-nav button:hover:not(:disabled) { border-color: var(--c2, var(--text3)); color: var(--c2, var(--text3)); }
+.deck-nav button:disabled { opacity: 0.3; cursor: default; }
+.dots { display: flex; gap: 7px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all .2s; border: none; padding: 0; }
+.dot.active { background: var(--c2, var(--text3)); width: 20px; border-radius: 4px; }
+
+/* ═══ CONTENT COMPONENTS (reused across slides) ═══ */
+.context-box {
+  background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--c, var(--text3));
+  border-radius: 6px; padding: 18px 22px; font-size: 15px; color: var(--text2); line-height: 1.7;
+}
+.arch-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 20px;
+  font-family: 'SF Mono', 'Monaco', 'Fira Code', 'Courier New', monospace; font-size: 12px;
+  color: var(--text2); line-height: 1.7; overflow-x: auto; white-space: pre;
+}
+.arch-box .hl-blue   { color: #60a5fa; }
+.arch-box .hl-green  { color: #34d399; }
+.arch-box .hl-purple { color: #a78bfa; }
+.arch-box .hl-orange { color: #fb923c; }
+.arch-box .hl-red    { color: #f87171; }
+.arch-box .hl-yellow { color: #facc15; }
+.arch-box .hl-pink   { color: #f0abfc; }
+
+.work-list { list-style: none; }
+.work-list li {
+  position: relative; padding: 10px 0 10px 22px; font-size: 14.5px; color: var(--text2);
+  border-bottom: 1px solid rgba(48,54,61,0.4); line-height: 1.65;
+}
+.work-list li:last-child { border-bottom: none; }
+.work-list li::before {
+  content: ''; position: absolute; left: 0; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--border);
+}
+.work-list li strong { color: var(--text); font-weight: 600; }
+
+.achievements { display: flex; flex-wrap: wrap; gap: 12px; }
+.ach {
+  display: flex; align-items: center; gap: 10px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 18px; flex: 1; min-width: 190px;
+}
+.ach-num { font-size: 26px; font-weight: 700; line-height: 1; }
+.ach-num.blue   { color: #60a5fa; }
+.ach-num.green  { color: #34d399; }
+.ach-num.purple { color: #a78bfa; }
+.ach-num.red    { color: #f87171; }
+.ach-num.orange { color: #fb923c; }
+.ach-desc { font-size: 13px; color: var(--text2); line-height: 1.4; }
+
+.tech-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.tech-tag { padding: 5px 13px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid; }
+.tech-java   { background: #1c2d1c; color: #86efac; border-color: #16a34a; }
+.tech-spring { background: #1c2a1c; color: #4ade80; border-color: #22c55e; }
+.tech-cloud  { background: #1a1f35; color: #93c5fd; border-color: #3b82f6; }
+.tech-db     { background: #1f1a2e; color: #c4b5fd; border-color: #7c3aed; }
+.tech-infra  { background: #2a1f0a; color: #fcd34d; border-color: #d97706; }
+.tech-sec    { background: #2a0a0a; color: #fca5a5; border-color: #dc2626; }
+.tech-obs    { background: #0a1e2a; color: #7dd3fc; border-color: #0284c7; }
+.tech-msg    { background: #2a1a0a; color: #fdba74; border-color: #ea580c; }
+.tech-test   { background: #1a1a2a; color: #a5b4fc; border-color: #6366f1; }
+.tech-front  { background: #1a0a2a; color: #d8b4fe; border-color: #9333ea; }
+.tech-agent  { background: var(--agent-bg); color: #f0abfc; border-color: var(--agent); }
+
+.title-slide { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.title-slide .badge {
+  display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px; align-self: flex-start;
+  background: var(--cbg); color: var(--c2); border: 1px solid var(--c);
+}
+.title-slide h1 { font-size: 38px; font-weight: 700; margin-bottom: 8px; }
+.title-slide .meta { font-size: 15px; color: var(--text2); margin-bottom: 22px; }
+.title-slide .hook { font-size: 16.5px; color: var(--text2); line-height: 1.75; max-width: 680px; }
+.title-slide .hint { margin-top: 30px; font-size: 12.5px; color: #556; display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 680px) {
+  .slide { padding: 24px 20px 20px; }
+  .title-slide h1 { font-size: 28px; }
+  .achievements { flex-direction: column; }
+}

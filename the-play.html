@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Play — Case Study | Sai Mahidhar Reddy Illuri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css">
+<style> :root { --c: var(--play); --c2: #34d399; --cbg: var(--play-bg); } </style>
+</head>
+<body>
+
+<div class="deck-bar">
+  <a class="back js-portfolio-link" href="index.html">← Back to Portfolio</a>
+  <div class="counter"><span id="curNum">1</span> / <span id="totalNum">5</span></div>
+</div>
+
+<div class="deck">
+
+  <!-- 1: TITLE -->
+  <section class="slide active">
+    <div class="slide-inner title-slide">
+      <span class="badge">The Play — Startup</span>
+      <h1>Software Developer</h1>
+      <div class="meta">Jun 2016 – Aug 2018 &nbsp;·&nbsp; Hyderabad, India &nbsp;·&nbsp; ~2 years</div>
+      <p class="hook">
+        Solo-designed and built a full-stack sports facility booking marketplace — real-time slot availability,
+        bookings, and payment integration for venues across one of India's largest cities.
+      </p>
+      <div class="hint">→ Use the arrow keys or the controls below to move through this case study</div>
+    </div>
+  </section>
+
+  <!-- 2: ABOUT -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">About This Role</div>
+      <h2>A sports-tech marketplace, built solo</h2>
+      <div class="context-box">
+        <strong style="color:#34d399;">The Play</strong> was a sports-tech startup in Hyderabad, India — building an online marketplace for booking sports facilities (badminton courts, football grounds, cricket nets, etc.) across the city. The platform connected facility owners with players looking to book slots, handling real-time availability, reservations, and payments.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">What I Built</div>
+      <h2>System Architecture</h2>
+      <div class="arch-box">
+<span class="hl-green">┌──────────────────────────────────────────────────┐</span>
+<span class="hl-green">│         THE PLAY — SPORTS BOOKING PLATFORM        │</span>
+<span class="hl-green">└──────────────────────────────────────────────────┘</span>
+
+  Player / Facility Owner (Browser)
+       │  React.js SPA — search, real-time availability, checkout
+       ▼
+<span class="hl-blue">  ┌────────────────────────────────────┐</span>
+  │  <span class="hl-blue">Node.js / Express REST API</span>        │  ← auth, booking rules,
+  │  Booking · Availability · Payments │    slot-conflict checks
+<span class="hl-blue">  └────────────┬───────────────────────┘</span>
+               │  reads/writes on every booking
+               ▼
+<span class="hl-purple">  ┌────────────────────────────────────┐</span>
+  │  <span class="hl-purple">MongoDB</span>                           │  ← facilities, time-slot
+  │  Facilities · Slots · Bookings     │    inventory + user accounts
+<span class="hl-purple">  └────────────────────────────────────┘</span>
+
+  Solo-built end-to-end: schema design, API, and frontend for a live
+  multi-venue marketplace — real-time slot availability was the core
+  concurrency problem (preventing double-booking the same slot).</div>
+    </div>
+  </section>
+
+  <!-- 4: CONTRIBUTIONS + TECH -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions &amp; Stack</div>
+      <h2>What I Delivered</h2>
+      <ul class="work-list" style="margin-bottom:24px;">
+        <li><strong>Full-Stack Booking Platform:</strong> Designed and built the complete web application from scratch using React.js for the frontend, Node.js/Express for the REST API backend, and MongoDB as the primary database — covering facility discovery, real-time slot availability, booking flows, and payment integration.</li>
+        <li><strong>Real-Time Slot Availability:</strong> Designed the MongoDB schema and API-level checks to prevent double-booking the same facility slot under concurrent requests — the core data-consistency problem for a multi-venue marketplace with no dedicated ops team to catch conflicts manually.</li>
+      </ul>
+      <div class="tech-grid">
+        <span class="tech-tag tech-front">React.js</span>
+        <span class="tech-tag tech-java">Node.js</span>
+        <span class="tech-tag tech-spring">Express.js</span>
+        <span class="tech-tag tech-db">MongoDB</span>
+        <span class="tech-tag tech-front">HTML5 / CSS3</span>
+        <span class="tech-tag tech-front">JavaScript (ES6+)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: END -->
+  <section class="slide">
+    <div class="slide-inner title-slide">
+      <span class="badge">That's the full history</span>
+      <h1>Thanks for reading</h1>
+      <p class="hook">Four roles, one throughline — owning systems end-to-end, from architecture to production.</p>
+      <div style="margin-top:24px; display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="index.html" class="js-portfolio-link" style="border:1px solid var(--border); color:var(--text2); padding:10px 20px; border-radius:8px;">← Back to Portfolio</a>
+        <a href="charter.html" style="border:1px solid var(--charter); color:#60a5fa; padding:10px 20px; border-radius:8px; font-weight:600;">Restart with Charter →</a>
+        <a href="mailto:rmahidhar39@gmail.com" style="border:1px solid var(--border); color:var(--text2); padding:10px 20px; border-radius:8px;">✉ Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="deck-nav">
+  <button id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script src="assets/deck.js"></script>
+</body>
+</html>

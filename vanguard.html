@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanguard — Case Study | Sai Mahidhar Reddy Illuri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css">
+<style> :root { --c: var(--vg); --c2: #a78bfa; --cbg: var(--vg-bg); } </style>
+</head>
+<body>
+
+<div class="deck-bar">
+  <a class="back js-portfolio-link" href="index.html">← Back to Portfolio</a>
+  <div class="counter"><span id="curNum">1</span> / <span id="totalNum">6</span></div>
+</div>
+
+<div class="deck">
+
+  <!-- 1: TITLE -->
+  <section class="slide active">
+    <div class="slide-inner title-slide">
+      <span class="badge">Vanguard</span>
+      <h1>Software Engineer</h1>
+      <div class="meta">Jun 2019 – Sep 2020 &nbsp;·&nbsp; Malvern, PA &nbsp;·&nbsp; 15 months</div>
+      <p class="hook">
+        Led the <strong>modernization</strong> of the Fixed Income Basket Analytics platform — migrating from a
+        legacy GemFire in-memory data grid monolith to a cloud-native AWS microservices architecture serving
+        500+ portfolios in real time.
+      </p>
+      <div class="hint">→ Use the arrow keys or the controls below to move through this case study</div>
+    </div>
+  </section>
+
+  <!-- 2: ABOUT -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">About This Role</div>
+      <h2>$10 trillion in assets, real-time fund analytics</h2>
+      <div class="context-box">
+        <strong style="color:#a78bfa;">Vanguard</strong> manages approximately $10 trillion in assets and is one of the largest providers of index funds and ETFs in the world. Their Fixed Income division manages bond funds — portfolios composed of Treasury bonds, corporate bonds, municipal bonds, and other fixed-rate securities.
+        <br><br>
+        A <strong style="color:#a78bfa;">basket</strong> in Fixed Income represents the target composition of a bond fund — the specific bonds and weights that define what the fund holds. The analytics platform calculates Net Asset Value (NAV), monitors drift from target allocations, and triggers rebalancing operations — all in real time, intra-day, for 500+ portfolios consumed by portfolio managers and trading desks.
+        <br><br>
+        I joined to lead the <strong style="color:#a78bfa;">modernization</strong> of this platform: migrating it from a legacy GemFire (Apache Geode) in-memory data grid monolith to a cloud-native AWS microservices architecture.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">What I Built</div>
+      <h2>Migration Architecture</h2>
+      <div class="arch-box">
+<span class="hl-purple">┌─────────────────────────────────────────────────────────────┐</span>
+<span class="hl-purple">│        VANGUARD FIXED INCOME BASKET ANALYTICS PLATFORM      │</span>
+<span class="hl-purple">└─────────────────────────────────────────────────────────────┘</span>
+
+  <span class="hl-red">BEFORE:</span>  GemFire Monolith → tightly coupled · slow batch · hard to scale
+
+  <span class="hl-green">AFTER:</span>   Cloud-Native AWS Microservices:
+
+  <span class="hl-orange">Financial Data Sources</span>: Bloomberg feeds · Internal systems
+       │
+  <span class="hl-blue">   ┌───▼──────────────────────────────┐</span>
+     │  <span class="hl-blue">Schema Validation Framework</span>      │  ← Dynamic, per-provider schemas
+     │  New provider onboarding: days   │    (was: weeks)
+  <span class="hl-blue">   └───┬──────────────────────────────┘</span>
+        │
+  <span class="hl-green">   ┌───▼──────────────────────────────┐</span>
+     │  <span class="hl-green">AWS SQS/SNS Event Pipelines</span>      │  ← Decoupled async processing
+     │  Independent scaling             │    per basket calculation service
+  <span class="hl-green">   └───┬──────────────────────────────┘</span>
+        │
+  <span class="hl-purple">   ┌───▼──────────────────────────────┐</span>
+     │  <span class="hl-purple">AWS Step Functions ETL</span>            │  ← Multi-stage orchestration:
+     │  Extract · Rebalance · Notify   │    extract → compute → notify
+  <span class="hl-purple">   └───┬──────────────────────────────┘</span>
+        │
+  <span class="hl-orange">   ┌───▼──────────────────────────────┐</span>
+     │  <span class="hl-orange">Caffeine Cache + Thread Pools</span>    │  ← 40% faster batch processing
+     │  500+ portfolios end-of-day     │    Async executor optimizations
+  <span class="hl-orange">   └───┬──────────────────────────────┘</span>
+        │
+  <span class="hl-blue">   ┌───▼──────────────────────────────┐</span>
+     │  <span class="hl-blue">AWS Kinesis → RDS/S3</span>             │  ← Real-time NAV, 99.9% uptime
+     │  Portfolio Managers · Trading   │    intra-day basket data
+  <span class="hl-blue">   └──────────────────────────────────┘</span></div>
+    </div>
+  </section>
+
+  <!-- 4: CONTRIBUTIONS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions</div>
+      <h2>What Changed</h2>
+      <ul class="work-list">
+        <li><strong>Platform Modernization (GemFire → AWS):</strong> Led the decomposition of a monolithic GemFire (Apache Geode) application into independently deployable Spring Boot microservices on AWS, enabling independent scaling of individual basket calculation services.</li>
+        <li><strong>AWS Step Functions ETL Orchestration:</strong> Implemented multi-stage ETL workflows coordinating data extraction, basket rebalancing computation, and downstream notifications — with built-in retry logic and workflow visibility.</li>
+        <li><strong>40% Batch Processing Improvement:</strong> Optimized end-of-day basket analytics runs for 500+ portfolios through Caffeine caching layers and async thread pool executors, enabling earlier availability of results for trading desks.</li>
+        <li><strong>Asynchronous Event Pipelines (AWS SQS/SNS):</strong> Replaced synchronous service-to-service calls with event-driven messaging, enabling each basket calculation service to scale independently based on its own queue depth.</li>
+        <li><strong>Dynamic Schema Validation Framework:</strong> Designed a flexible data ingestion framework validating data from Bloomberg, internal systems, and third-party sources — cutting new data-provider onboarding from weeks to days.</li>
+        <li><strong>Real-Time NAV Pipelines (AWS Kinesis):</strong> Delivered intra-day basket NAV calculation pipelines feeding real-time data into AWS RDS (PostgreSQL) and S3, maintaining 99.9% uptime for critical intra-day feeds.</li>
+        <li><strong>Resilience Patterns:</strong> Architected Resilience4j circuit breaker and bulkhead isolation patterns preventing cascading failures. Built Bamboo CI/CD pipelines with branch-based promotion through dev/UAT/prod.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5: ACHIEVEMENTS + TECH -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Impact &amp; Stack</div>
+      <h2>Key Achievements</h2>
+      <div class="achievements" style="margin-bottom:26px;">
+        <div class="ach"><div class="ach-num purple">40%</div><div class="ach-desc">faster end-of-day<br>batch processing</div></div>
+        <div class="ach"><div class="ach-num blue">500+</div><div class="ach-desc">fixed income<br>portfolios processed</div></div>
+        <div class="ach"><div class="ach-num green">99.9%</div><div class="ach-desc">uptime on real-time<br>NAV pipelines</div></div>
+        <div class="ach"><div class="ach-num orange">Days</div><div class="ach-desc">new data provider<br>onboarding (was weeks)</div></div>
+      </div>
+      <div class="tech-grid">
+        <span class="tech-tag tech-java">Java 11</span>
+        <span class="tech-tag tech-spring">Spring Boot</span>
+        <span class="tech-tag tech-spring">Spring Batch</span>
+        <span class="tech-tag tech-cloud">AWS Step Functions</span>
+        <span class="tech-tag tech-cloud">AWS SQS / SNS</span>
+        <span class="tech-tag tech-cloud">AWS Kinesis</span>
+        <span class="tech-tag tech-cloud">AWS RDS (PostgreSQL)</span>
+        <span class="tech-tag tech-cloud">AWS S3</span>
+        <span class="tech-tag tech-db">PostgreSQL</span>
+        <span class="tech-tag tech-spring">Caffeine Cache</span>
+        <span class="tech-tag tech-spring">Resilience4j</span>
+        <span class="tech-tag tech-infra">Bamboo CI/CD</span>
+        <span class="tech-tag tech-msg">Event-Driven Architecture</span>
+        <span class="tech-tag tech-test">JUnit 5</span>
+        <span class="tech-tag tech-test">Mockito</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: NEXT -->
+  <section class="slide">
+    <div class="slide-inner title-slide">
+      <span class="badge">Next Case Study</span>
+      <h1>The Play (Startup)</h1>
+      <p class="hook">Solo-built a full-stack sports facility booking marketplace — React, Node/Express, MongoDB.</p>
+      <div style="margin-top:24px; display:flex; gap:14px;">
+        <a href="the-play.html" style="border:1px solid var(--play); color:#34d399; padding:10px 20px; border-radius:8px; font-weight:600;">View The Play case study →</a>
+        <a href="index.html" class="js-portfolio-link" style="border:1px solid var(--border); color:var(--text2); padding:10px 20px; border-radius:8px;">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="deck-nav">
+  <button id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script src="assets/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charter Communications — Case Study | Sai Mahidhar Reddy Illuri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css">
+<style> :root { --c: var(--charter); --c2: #60a5fa; --cbg: var(--charter-bg); } </style>
+</head>
+<body>
+
+<div class="deck-bar">
+  <a class="back js-portfolio-link" href="index.html">← Back to Portfolio</a>
+  <div class="counter"><span id="curNum">1</span> / <span id="totalNum">9</span></div>
+</div>
+
+<div class="deck">
+
+  <!-- 1: TITLE -->
+  <section class="slide active">
+    <div class="slide-inner title-slide">
+      <span class="badge">Charter Communications / Spectrum</span>
+      <h1>Software Developer III</h1>
+      <div class="meta">Jan 2022 – Present &nbsp;·&nbsp; St. Louis, MO &nbsp;·&nbsp; 3+ years</div>
+      <p class="hook">
+        Owned the design and delivery of Charter's <strong>Service Activation</strong> platform — the engineering
+        backbone that orchestrates internet service provisioning, product attribute management, and internal
+        tooling for teams across Product, Billing, Engineering, and Provisioning.
+      </p>
+      <div class="hint">→ Use the arrow keys or the controls below to move through this case study</div>
+    </div>
+  </section>
+
+  <!-- 2: ABOUT -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">About This Role</div>
+      <h2>Second-largest cable operator in the US</h2>
+      <div class="context-box">
+        <strong style="color:#93c5fd;">Charter Communications</strong> is the second-largest cable operator in the US, serving 32 million customers under the <em>Spectrum</em> brand across Internet, TV, and Voice. Delivering Internet to that scale requires an extraordinary amount of backend infrastructure to track product configurations, manage provisioning, and ensure billing accuracy across thousands of geographic franchise areas with different speed tiers, pricing, and CMTS hardware.
+        <br><br>
+        As a <strong style="color:#93c5fd;">Software Developer III</strong>, I owned the design and delivery of the <strong style="color:#93c5fd;">Service Activation</strong> platform — the engineering backbone that orchestrates internet service provisioning, product attribute management, and internal tooling for teams across Product, Billing, Engineering, and Provisioning.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">What I Built</div>
+      <h2>Systems Overview</h2>
+      <div class="arch-box">
+<span class="hl-blue">┌─────────────────────────────────────────────────────────────────────┐</span>
+<span class="hl-blue">│                   CHARTER SERVICE ACTIVATION PLATFORM               │</span>
+<span class="hl-blue">└─────────────────────────────────────────────────────────────────────┘</span>
+
+<span class="hl-green">  ┌─────────────────────────────────┐</span>
+  │  <span class="hl-green">Plan of Record (POR) Platform</span>   │  ← 15 microservices, single source of truth
+  │  Internet product attributes    │    for all internet product data
+<span class="hl-green">  └───────────┬─────────────────────┘</span>
+              │
+<span class="hl-blue">  ┌───────────▼─────────────────────┐</span>
+  │  <span class="hl-blue">Service Activation Console</span>       │  ← Admin UI: OAuth2 credentials,
+  │  (sa-ui)                        │    RBAC, feature flags, rules engine
+<span class="hl-blue">  └───────────┬─────────────────────┘</span>
+              │
+<span class="hl-purple">  ┌───────────▼─────────────────────┐</span>
+  │  <span class="hl-purple">sa-authorization-server</span>          │  ← Custom OAuth2 token service,
+  │  JWT client credentials          │    secures all SA microservices
+<span class="hl-purple">  └───────────┬─────────────────────┘</span>
+              │
+<span class="hl-orange">  ┌───────────▼─────────────────────┐</span>
+  │  <span class="hl-orange">sa-config (Shared Library)</span>       │  ← Shared security, tracing,
+  │  OpenTelemetry · Resilience4j   │    metrics, circuit breakers
+<span class="hl-orange">  └───────────┬─────────────────────┘</span>
+              │
+<span class="hl-red">  ┌───────────▼─────────────────────┐</span>
+  │  <span class="hl-red">Kafka Event Backbone</span>             │  ← Domain events, data streams,
+  │  Inter-service · Data · Jobs    │    async job/notification processing
+<span class="hl-red">  └───────────┬─────────────────────┘</span>
+              │
+<span class="hl-pink">  ┌───────────▼─────────────────────┐</span>
+  │  <span class="hl-pink">AI Agent Layer (Kiro)</span>            │  ← Autonomous agents automating
+  │  Claude · GPT · Gemini · OSS    │    CI/CD, DB, and code workflows
+<span class="hl-pink">  └───────────┬─────────────────────┘</span>
+              │
+<span class="hl-yellow">  ┌───────────▼──────────────────────────────────────────┐</span>
+  │  <span class="hl-yellow">Kubernetes Clusters</span>  dev │ preprod │ prod            │
+  │  20+ services · Ingress · HPA · Sealed Secrets      │
+<span class="hl-yellow">  └──────────────────────────────────────────────────────┘</span>
+
+  Downstream systems: UIM · PS · SAT · NONPAY · TIPSY · IS</div>
+    </div>
+  </section>
+
+  <!-- 4: CONTRIBUTIONS I -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 1 of 3</div>
+      <h2>Core Platform</h2>
+      <ul class="work-list">
+        <li><strong>Plan of Record (POR) Platform:</strong> Architected Charter's master data platform for Internet product attributes — a 15-microservice distributed system that serves as the authoritative record for every internet product configuration: speed tiers, pricing, CMTS parameters, and franchise-specific rules. This is the single source of truth consumed by Product, Billing, Engineering, and Provisioning teams across the organization.</li>
+        <li style="border-left:2px solid var(--agent); padding-left:18px; margin-left:-2px;"><strong style="color:#f0abfc;">AI Agent Engineering (Kiro):</strong> Designed and deployed autonomous coding agents using Kiro — building custom agent skills and Model Context Protocol (MCP) server integrations that operate across multiple foundation models (Claude, GPT, Gemini, and self-hosted open-source LLMs). Agents automate CI/CD pipeline changes, database schema/query work, and code implementation across the Service Activation platform, extending engineering capacity beyond manual, single-model tooling.</li>
+        <li><strong>Service Activation Console (sa-ui):</strong> Designed and owned the centralized admin platform that controls the security credentials, user access, feature flags, and rules configurations for 6 downstream systems. Built using Spring Boot + Thymeleaf + Bootstrap 5 + PostgreSQL.</li>
+        <li><strong>Custom OAuth2 Authorization Server (sa-authorization-server):</strong> Built a dedicated OAuth2 token service from the ground up using Spring Security. Issues JWT client credentials for all Service Activation microservices, enforcing authenticated inter-service communication across 20+ endpoints.</li>
+        <li><strong>POR Console Application:</strong> Delivered the full-stack POR management interface using Spring Boot, Thymeleaf, and Bootstrap 5 — role-based dashboards, bulk CSV/Excel data import-export (Apache POI), real-time analytics views, and audit logging for 100+ enterprise users.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5: CONTRIBUTIONS II -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 2 of 3</div>
+      <h2>Build, Migrations &amp; Infrastructure</h2>
+      <ul class="work-list">
+        <li><strong>Multi-Level Maven Parent POM Architecture:</strong> Designed a hierarchical Maven dependency structure (sa-dependencies → sa-starter-parent → sa-config → 15+ services) that enforces consistent library versions, security patches, and build plugins — eliminating dependency drift and reducing CVE remediation from per-service work to a single parent update.</li>
+        <li><strong>Platform Migrations:</strong> Led two sequential Java/Spring Boot upgrades: Java 8/Spring Boot 2.7 → Java 17/Spring Boot 3.x (Jakarta EE namespace migration), then → Java 21 (Project Loom virtual threads, ZGC, HTTP/2, TLSv1.3). Improved throughput under high concurrency and reduced latency outliers.</li>
+        <li><strong>Shared Infrastructure Library (sa-config):</strong> Engineered a reusable "infrastructure as code" library giving any service OAuth2/JWT security filters, OpenTelemetry tracing, Micrometer/Prometheus metrics, Resilience4j circuit breakers + bulkhead isolation, and Spring Boot Admin registration — cutting per-service observability setup from days to minutes.</li>
+        <li><strong>Kubernetes Infrastructure:</strong> Designed and deployed the entire cluster topology for 20+ services across dev/preprod/prod — Ingress routing, HorizontalPodAutoscalers, ConfigMaps, Sealed Secrets, RBAC, and LimitRanges for resource governance.</li>
+        <li><strong>GitLab CI/CD Pipelines:</strong> Authored a shared library-cicd.yml template adopted by all services — automating Maven builds, Docker image creation, Artifactory pushes, and Helm chart-based deployments across all environments with zero manual intervention.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6: CONTRIBUTIONS III -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 3 of 3</div>
+      <h2>Data, Security &amp; Performance</h2>
+      <ul class="work-list">
+        <li><strong>PostgreSQL Data Architecture:</strong> Owned the database design across 3 phased production deployments — franchise data, CMTS node configurations, and zipcode-to-product mappings, with materialized views, pg_cron jobs, and AWS S3 export integration.</li>
+        <li><strong>Kafka Event Backbone:</strong> Engineered an Apache Kafka-based event backbone publishing and consuming domain events for inter-service communication, streaming franchise/CMTS/zipcode changes downstream, and decoupling async job/notification processing.</li>
+        <li><strong>Enterprise SSO (SAML 2.0):</strong> Integrated Charter's corporate identity provider via SAML 2.0 federation, then packaged it as the reusable sa-sso-authorization library — adopted by 6+ internal applications as the SSO standard.</li>
+        <li><strong>Production Observability:</strong> Built Splunk-integrated Kubernetes dashboards and a multi-environment version-tracking dashboard (Eureka-based) — cutting incident investigation time and MTTR significantly.</li>
+        <li><strong>JVM Performance Optimization:</strong> Tuned G1GC/ZGC (-Xmx2g, -XX:MaxGCPauseMillis=200, string deduplication) and Tomcat virtual threads (2,000 max connections) — reducing memory footprint 30% and P95 latency 35%.</li>
+        <li><strong>Security Hardening:</strong> Implemented OWASP HTML Sanitizer, session cookie hardening (HttpOnly + Secure + SameSite=Strict), and input validation filters — passing enterprise security audits with zero critical findings.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7: ACHIEVEMENTS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Impact</div>
+      <h2>Key Achievements</h2>
+      <div class="achievements">
+        <div class="ach"><div class="ach-num blue">15</div><div class="ach-desc">microservices<br>architected end-to-end</div></div>
+        <div class="ach"><div class="ach-num green">30%</div><div class="ach-desc">reduction in<br>memory footprint</div></div>
+        <div class="ach"><div class="ach-num orange">35%</div><div class="ach-desc">improvement in<br>P95 response time</div></div>
+        <div class="ach"><div class="ach-num purple">20+</div><div class="ach-desc">Kubernetes services<br>across 3 environments</div></div>
+        <div class="ach"><div class="ach-num blue">100+</div><div class="ach-desc">enterprise users<br>on POR Console</div></div>
+        <div class="ach"><div class="ach-num green">0</div><div class="ach-desc">critical findings<br>in security audits</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8: TECH STACK -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Stack</div>
+      <h2>Technology</h2>
+      <div class="tech-grid">
+        <span class="tech-tag tech-java">Java 8 / 17 / 21</span>
+        <span class="tech-tag tech-spring">Spring Boot 3.x</span>
+        <span class="tech-tag tech-spring">Spring Cloud</span>
+        <span class="tech-tag tech-spring">Spring Security / OAuth2</span>
+        <span class="tech-tag tech-front">Thymeleaf</span>
+        <span class="tech-tag tech-front">Bootstrap 5</span>
+        <span class="tech-tag tech-db">PostgreSQL</span>
+        <span class="tech-tag tech-db">JPA / Hibernate</span>
+        <span class="tech-tag tech-db">Redis</span>
+        <span class="tech-tag tech-infra">Kubernetes</span>
+        <span class="tech-tag tech-infra">Helm</span>
+        <span class="tech-tag tech-infra">Docker</span>
+        <span class="tech-tag tech-infra">NGINX Ingress</span>
+        <span class="tech-tag tech-infra">GitLab CI/CD</span>
+        <span class="tech-tag tech-infra">Artifactory</span>
+        <span class="tech-tag tech-cloud">AWS S3</span>
+        <span class="tech-tag tech-cloud">AWS SES</span>
+        <span class="tech-tag tech-cloud">AWS SDK v2</span>
+        <span class="tech-tag tech-sec">SAML 2.0</span>
+        <span class="tech-tag tech-sec">JWT / OAuth2</span>
+        <span class="tech-tag tech-sec">OWASP HTML Sanitizer</span>
+        <span class="tech-tag tech-obs">OpenTelemetry</span>
+        <span class="tech-tag tech-obs">Prometheus / Micrometer</span>
+        <span class="tech-tag tech-obs">Splunk</span>
+        <span class="tech-tag tech-obs">Spring Boot Admin</span>
+        <span class="tech-tag tech-obs">Eureka</span>
+        <span class="tech-tag tech-spring">Resilience4j</span>
+        <span class="tech-tag tech-spring">OpenFeign</span>
+        <span class="tech-tag tech-infra">Maven Multi-Module</span>
+        <span class="tech-tag tech-infra">Apache POI</span>
+        <span class="tech-tag tech-msg">Apache Kafka</span>
+        <span class="tech-tag tech-agent">Kiro</span>
+        <span class="tech-tag tech-agent">Model Context Protocol</span>
+        <span class="tech-tag tech-agent">Claude</span>
+        <span class="tech-tag tech-agent">GPT</span>
+        <span class="tech-tag tech-agent">Gemini</span>
+        <span class="tech-tag tech-agent">Open-Source LLMs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9: NEXT -->
+  <section class="slide">
+    <div class="slide-inner title-slide">
+      <span class="badge">Next Case Study</span>
+      <h1>Wells Fargo</h1>
+      <p class="hook">Cross-org Pay-by-Phone debit payment system in a PCI-DSS Cardholder Data Environment, 10,000+ TPS at peak.</p>
+      <div style="margin-top:24px; display:flex; gap:14px;">
+        <a href="wells-fargo.html" style="border:1px solid var(--wf); color:#f87171; padding:10px 20px; border-radius:8px; font-weight:600;">View Wells Fargo case study →</a>
+        <a href="index.html" class="js-portfolio-link" style="border:1px solid var(--border); color:var(--text2); padding:10px 20px; border-radius:8px;">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="deck-nav">
+  <button id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script src="assets/deck.js"></script>
+</body>
+</html>

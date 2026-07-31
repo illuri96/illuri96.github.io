@@ -1,1183 +1,441 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sai Mahidhar Reddy Illuri – Engineering Portfolio</title>
-  <style>
-    :root {
-      --bg:        #0d1117;
-      --bg2:       #161b22;
-      --bg3:       #1c2333;
-      --border:    #30363d;
-      --text:      #e6edf3;
-      --text2:     #8b949e;
-      --text3:     #58a6ff;
-      --charter:   #2563eb;
-      --charter2:  #1d4ed8;
-      --charter-bg:#0c1a3a;
-      --wf:        #dc2626;
-      --wf2:       #b91c1c;
-      --wf-bg:     #2d0a0a;
-      --vg:        #7c3aed;
-      --vg2:       #6d28d9;
-      --vg-bg:     #1a0d2e;
-      --play:      #059669;
-      --play2:     #047857;
-      --play-bg:   #042818;
-      --agent:     #c026d3;
-      --agent2:    #a21caf;
-      --agent-bg:  #2a0a2a;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      font-size: 15px;
-    }
-    a { color: var(--text3); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Mahidhar Reddy Illuri – Engineering Portfolio</title>
+<meta name="description" content="Senior Full Stack Software Engineer — distributed systems, Java/Spring Boot, Kubernetes, AI agentic engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0d1117;
+    --bg2:       #161b22;
+    --bg3:       #1c2333;
+    --border:    #30363d;
+    --text:      #e6edf3;
+    --text2:     #8b949e;
+    --text3:     #58a6ff;
+    --charter:   #2563eb;  --charter-bg:#0c1a3a;
+    --wf:        #dc2626;  --wf-bg:     #2d0a0a;
+    --vg:        #7c3aed;  --vg-bg:     #1a0d2e;
+    --play:      #059669;  --play-bg:   #042818;
+    --agent:     #c026d3;  --agent-bg:  #2a0a2a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-size: 14px;
+  }
+  a { color: var(--text3); text-decoration: none; }
 
-    /* ─── TOP NAV ─── */
-    .topnav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 32px;
-      background: rgba(13,17,23,0.88);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .topnav-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.2px;
-    }
-    .topnav-links { display: flex; gap: 22px; }
-    .topnav-links a {
-      font-size: 13px;
-      color: var(--text2);
-      font-weight: 500;
-    }
-    .topnav-links a:hover { color: var(--text3); text-decoration: none; }
-    @media (max-width: 560px) {
-      .topnav { padding: 10px 16px; }
-      .topnav-links { gap: 12px; }
-      .topnav-name { display: none; }
-    }
+  /* ═══ HEADER STRIP (compact — no scroll-jumbotron) ═══ */
+  header.top {
+    background: linear-gradient(120deg, #0d1117 0%, #0c1a3a 55%, #1a0d2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .id-block { display: flex; align-items: center; gap: 16px; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--charter), var(--vg));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; font-weight: 700; color: #fff;
+    border: 2px solid var(--border); flex: none;
+  }
+  .id-text h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
+  .id-text .role { font-size: 12.5px; color: var(--text3); font-weight: 500; margin-top: 1px; }
+  .id-text .tagline { font-size: 12px; color: var(--text2); margin-top: 3px; max-width: 520px; }
+  .contact-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .contact-links a {
+    font-size: 11.5px; color: var(--text2);
+    border: 1px solid var(--border); background: var(--bg2);
+    padding: 6px 12px; border-radius: 20px; white-space: nowrap;
+    transition: all .15s;
+  }
+  .contact-links a:hover { color: var(--text3); border-color: var(--text3); }
 
-    /* ─── JUMP LIST (within experience) ─── */
-    .jumplist {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: -8px 0 24px;
-    }
-    .jumplist a {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text2);
-      border: 1px solid var(--border);
-      background: var(--bg2);
-      padding: 5px 13px;
-      border-radius: 20px;
-      transition: all 0.2s;
-    }
-    .jumplist a:hover { color: var(--text3); border-color: var(--text3); text-decoration: none; }
+  /* ═══ DASHBOARD GRID ═══ */
+  .dashboard {
+    max-width: 1240px; margin: 0 auto;
+    padding: 22px 28px 26px;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .panel-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.3px; color: var(--text2);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  .panel-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .panel-title .hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: #555f6b; font-size: 10.5px; }
 
-    /* anchor offset so sticky nav doesn't cover targets */
-    #hero, #experience, #skills, #ai-agentic, #education,
-    .exp-card[id] { scroll-margin-top: 68px; }
+  /* ─── Experience cards (compact, clickable, architecture-forward) ─── */
+  .exp-card {
+    display: block;
+    cursor: pointer;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--c);
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    transition: transform .15s, border-color .15s, background .15s;
+  }
+  .exp-card:hover { transform: translateY(-2px); background: var(--bg3); border-color: var(--c); }
+  .exp-card:last-child { margin-bottom: 0; }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .exp-titles { min-width: 0; }
+  .exp-role { font-size: 14.5px; font-weight: 700; color: var(--text); }
+  .exp-company { font-size: 12px; color: var(--c2); font-weight: 500; }
+  .exp-dates { font-size: 11px; color: var(--text2); text-align: right; white-space: nowrap; padding-top: 2px; }
 
-    /* ─── HERO ─── */
-    .hero {
-      background: linear-gradient(135deg, #0d1117 0%, #0c1a3a 40%, #1a0d2e 100%);
-      padding: 80px 40px 70px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(ellipse at 50% 50%, rgba(37,99,235,0.08) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .hero-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--charter), var(--vg));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 34px;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 auto 20px;
-      border: 3px solid var(--border);
-    }
-    .hero h1 {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, #e6edf3, #8b949e);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero .title {
-      font-size: 17px;
-      color: var(--text3);
-      font-weight: 500;
-      margin-bottom: 14px;
-      letter-spacing: 0.3px;
-    }
-    .hero .tagline {
-      font-size: 15px;
-      color: var(--text2);
-      max-width: 640px;
-      margin: 0 auto 24px;
-      line-height: 1.65;
-    }
-    .hero-links {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .hero-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text2);
-      background: var(--bg2);
-      transition: all 0.2s;
-    }
-    .hero-link:hover {
-      border-color: var(--text3);
-      color: var(--text3);
-      text-decoration: none;
-    }
+  .exp-arch {
+    font-size: 12px; color: var(--text2); line-height: 1.6;
+    margin: 10px 0; padding: 8px 12px;
+    background: var(--bg); border-radius: 6px; border-left: 2px solid var(--c);
+  }
+  .exp-arch b { color: var(--c2); font-weight: 600; }
 
-    /* ─── MAIN LAYOUT ─── */
-    .main { max-width: 1000px; margin: 0 auto; padding: 48px 24px; }
-    .section-title {
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--text2);
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-    .mb-48 { margin-bottom: 48px; }
-    .mb-60 { margin-bottom: 60px; }
+  .exp-bullets { list-style: none; margin: 0 0 10px; }
+  .exp-bullets li {
+    position: relative; padding: 4px 0 4px 16px;
+    font-size: 12.3px; color: var(--text2); line-height: 1.55;
+  }
+  .exp-bullets li::before {
+    content: ''; position: absolute; left: 0; top: 11px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--c);
+  }
+  .exp-bullets li b { color: var(--text); font-weight: 600; }
 
-    /* ─── EXPERIENCE CARDS ─── */
-    .exp-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 32px;
-      overflow: hidden;
-    }
-    .exp-card-header {
-      padding: 22px 28px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
-    .exp-company-badge {
-      display: inline-block;
-      padding: 3px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .badge-charter { background: var(--charter-bg); color: #60a5fa; border: 1px solid var(--charter); }
-    .badge-wf      { background: var(--wf-bg);      color: #f87171; border: 1px solid var(--wf); }
-    .badge-vg      { background: var(--vg-bg);      color: #a78bfa; border: 1px solid var(--vg); }
-    .badge-play    { background: var(--play-bg);    color: #34d399; border: 1px solid var(--play); }
-    .exp-role { font-size: 19px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .exp-meta { font-size: 13px; color: var(--text2); }
-    .exp-dates {
-      text-align: right;
-      white-space: nowrap;
-    }
-    .date-pill {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      padding: 5px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      color: var(--text2);
-      margin-bottom: 6px;
-      display: inline-block;
-    }
-    .duration-label { font-size: 11px; color: var(--text2); text-align: right; }
+  .exp-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .exp-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .exp-tags .tags-label { font-size: 10.3px; color: var(--text2); font-weight: 600; margin-right: 2px; }
+  .exp-tags span.skill {
+    font-size: 11px; font-weight: 600; padding: 3px 11px; border-radius: 20px;
+    background: color-mix(in srgb, var(--c) 16%, var(--bg)); border: 1px solid var(--c); color: var(--c2);
+  }
+  .view-link {
+    font-size: 11.5px; font-weight: 600; color: var(--c2);
+    white-space: nowrap; display: flex; align-items: center; gap: 4px;
+  }
+  .exp-card:hover .view-link { text-decoration: underline; }
 
-    .exp-card-body { padding: 24px 28px; }
-    .exp-section-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text2);
-      margin-bottom: 10px;
-      margin-top: 22px;
-    }
-    .exp-section-label:first-child { margin-top: 0; }
+  .c-charter { --c: var(--charter); --c2: #60a5fa; }
+  .c-wf      { --c: var(--wf);      --c2: #f87171; }
+  .c-vg      { --c: var(--vg);      --c2: #a78bfa; }
+  .c-play    { --c: var(--play);    --c2: #34d399; }
 
-    /* Context box */
-    .context-box {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-left: 3px solid;
-      border-radius: 6px;
-      padding: 14px 18px;
-      font-size: 14px;
-      color: var(--text2);
-      line-height: 1.65;
-    }
-    .context-box.charter { border-left-color: var(--charter); }
-    .context-box.wf      { border-left-color: var(--wf); }
-    .context-box.vg      { border-left-color: var(--vg); }
-    .context-box.play    { border-left-color: var(--play); }
-    .context-box.agent   { border-left-color: var(--agent); }
+  /* ─── Sidebar ─── */
+  .side-block {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .side-block:last-child { margin-bottom: 0; }
+  .skill-row { font-size: 11.8px; line-height: 1.65; margin-bottom: 5px; }
+  .skill-row:last-child { margin-bottom: 0; }
+  .skill-row b { color: var(--text); font-weight: 600; }
+  .skill-row span { color: var(--text2); }
 
-    /* Architecture diagram */
-    .arch-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      font-family: 'SF Mono', 'Monaco', 'Fira Code', 'Courier New', monospace;
-      font-size: 12px;
-      color: var(--text2);
-      line-height: 1.7;
-      overflow-x: auto;
-      white-space: pre;
-    }
-    .arch-box .hl-blue   { color: #60a5fa; }
-    .arch-box .hl-green  { color: #34d399; }
-    .arch-box .hl-purple { color: #a78bfa; }
-    .arch-box .hl-orange { color: #fb923c; }
-    .arch-box .hl-red    { color: #f87171; }
-    .arch-box .hl-yellow { color: #facc15; }
-    .arch-box .hl-pink   { color: #f0abfc; }
+  .edu-item { font-size: 12px; margin-bottom: 9px; }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-item .deg { font-weight: 700; color: var(--text); font-size: 12.3px; }
+  .edu-item .sch { color: var(--text3); font-size: 11px; }
+  .edu-item .dt  { color: var(--text2); font-size: 10.7px; }
 
-    /* Achievement pills */
-    .achievements { display: flex; flex-wrap: wrap; gap: 10px; }
-    .ach {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 16px;
-      flex: 1;
-      min-width: 180px;
-    }
-    .ach-num {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .ach-num.blue   { color: #60a5fa; }
-    .ach-num.green  { color: #34d399; }
-    .ach-num.purple { color: #a78bfa; }
-    .ach-num.red    { color: #f87171; }
-    .ach-num.orange { color: #fb923c; }
-    .ach-desc { font-size: 12px; color: var(--text2); line-height: 1.35; }
+  .agent-block { border-color: var(--agent); background: var(--agent-bg); }
+  .agent-block .panel-title-inline { font-size: 11.5px; font-weight: 700; color: #f0abfc; margin-bottom: 6px; }
+  .agent-block > p { font-size: 11.8px; color: #d9a8e0; line-height: 1.6; margin-bottom: 10px; }
+  .agent-list { list-style: none; }
+  .agent-list li {
+    font-size: 11.4px; color: #d9a8e0; line-height: 1.6;
+    padding: 7px 0; border-bottom: 1px solid rgba(240,171,252,0.14);
+  }
+  .agent-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .agent-list li b { color: #f0abfc; font-weight: 600; }
 
-    /* Bullets */
-    .work-list { list-style: none; padding: 0; }
-    .work-list li {
-      position: relative;
-      padding: 7px 0 7px 20px;
-      font-size: 14px;
-      color: var(--text2);
-      border-bottom: 1px solid rgba(48,54,61,0.4);
-      line-height: 1.6;
-    }
-    .work-list li:last-child { border-bottom: none; }
-    .work-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 16px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--border);
-    }
-    .work-list li strong { color: var(--text); font-weight: 600; }
+  footer.bottom {
+    text-align: center; padding: 16px 24px 22px;
+    border-top: 1px solid var(--border);
+    color: var(--text2); font-size: 11.5px;
+  }
+  footer.bottom a { margin: 0 6px; }
 
-    /* Tech badges */
-    .tech-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tech-tag {
-      padding: 4px 11px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 500;
-      border: 1px solid;
-    }
-    .tech-java   { background: #1c2d1c; color: #86efac; border-color: #16a34a; }
-    .tech-spring { background: #1c2a1c; color: #4ade80; border-color: #22c55e; }
-    .tech-cloud  { background: #1a1f35; color: #93c5fd; border-color: #3b82f6; }
-    .tech-db     { background: #1f1a2e; color: #c4b5fd; border-color: #7c3aed; }
-    .tech-infra  { background: #2a1f0a; color: #fcd34d; border-color: #d97706; }
-    .tech-sec    { background: #2a0a0a; color: #fca5a5; border-color: #dc2626; }
-    .tech-obs    { background: #0a1e2a; color: #7dd3fc; border-color: #0284c7; }
-    .tech-msg    { background: #2a1a0a; color: #fdba74; border-color: #ea580c; }
-    .tech-test   { background: #1a1a2a; color: #a5b4fc; border-color: #6366f1; }
-    .tech-front  { background: #1a0a2a; color: #d8b4fe; border-color: #9333ea; }
-    .tech-agent  { background: var(--agent-bg); color: #f0abfc; border-color: var(--agent); }
+  /* ═══ MODAL (in-page popup for case studies) ═══ */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(3,5,8,0.78);
+    display: none; align-items: center; justify-content: center;
+    padding: 3.5vh 3vw;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    position: relative;
+    width: min(1140px, 100%); height: 100%;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+  }
+  .modal-box iframe { width: 100%; height: 100%; border: none; display: block; background: var(--bg); }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px; z-index: 5;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--border); background: rgba(22,27,34,0.92); color: var(--text);
+    font-size: 18px; line-height: 1; cursor: pointer; transition: all .15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { border-color: var(--text3); color: var(--text3); }
 
-    /* Skills grid */
-    .skills-section { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .skill-group {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px;
-    }
-    .skill-group-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text2);
-      margin-bottom: 10px;
-    }
-
-    /* Education */
-    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .edu-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-    }
-    .edu-degree { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .edu-school { font-size: 13px; color: var(--text3); margin-bottom: 6px; }
-    .edu-dates  { font-size: 12px; color: var(--text2); margin-bottom: 12px; }
-    .edu-detail { font-size: 13px; color: var(--text2); line-height: 1.6; }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 40px 24px;
-      border-top: 1px solid var(--border);
-      color: var(--text2);
-      font-size: 13px;
-    }
-
-    /* Responsive */
-    @media (max-width: 680px) {
-      .skills-section { grid-template-columns: 1fr; }
-      .edu-grid { grid-template-columns: 1fr; }
-      .exp-card-header { flex-direction: column; }
-      .exp-dates { text-align: left; }
-      .hero h1 { font-size: 26px; }
-    }
-  </style>
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 880px) {
+    .dashboard { grid-template-columns: 1fr; }
+    header.top { flex-direction: column; align-items: flex-start; }
+    .modal-overlay { padding: 0; }
+    .modal-box { border-radius: 0; }
+  }
+</style>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     TOP NAV
-═══════════════════════════════════════════ -->
-<nav class="topnav">
-  <a href="#hero" class="topnav-name">Sai Mahidhar Reddy Illuri</a>
-  <div class="topnav-links">
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#ai-agentic">AI &amp; Agentic</a>
-    <a href="#education">Education</a>
-  </div>
-</nav>
-
-<!-- ═══════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════ -->
-<section class="hero" id="hero">
-  <div class="hero-avatar">SM</div>
-  <h1>Sai Mahidhar Reddy Illuri</h1>
-  <div class="title">Senior Full Stack Software Engineer</div>
-  <p class="tagline">
-    8+ years building distributed systems, cloud-native platforms, and enterprise microservices at
-    Fortune 500 companies. Specialist in Java/Spring Boot, Kubernetes, and AWS architecture —
-    from greenfield system design to large-scale production migrations.
-  </p>
-  <div class="hero-links">
-    <a class="hero-link" href="mailto:rmahidhar39@gmail.com">✉ rmahidhar39@gmail.com</a>
-    <a class="hero-link" href="https://www.linkedin.com/in/mahidhar96" target="_blank">in LinkedIn</a>
-    <a class="hero-link" href="https://github.com/illuri96" target="_blank">⌥ GitHub</a>
-    <a class="hero-link" href="#">📞 (314) 292-9846</a>
-    <a class="hero-link" href="#">📍 St. Louis, MO</a>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════
-     MAIN CONTENT
-═══════════════════════════════════════════ -->
-<div class="main">
-
-  <!-- ─────────────────────────────────────
-       PROFESSIONAL EXPERIENCE
-  ───────────────────────────────────── -->
-  <div class="mb-60" id="experience">
-    <div class="section-title">Professional Experience</div>
-    <div class="jumplist">
-      <a href="#charter">Charter Communications</a>
-      <a href="#wells-fargo">Wells Fargo</a>
-      <a href="#vanguard">Vanguard</a>
-      <a href="#the-play">The Play (Startup)</a>
+<header class="top">
+  <div class="id-block">
+    <div class="avatar">SM</div>
+    <div class="id-text">
+      <h1>Sai Mahidhar Reddy Illuri</h1>
+      <div class="role">Senior Full Stack Software Engineer</div>
+      <div class="tagline">8+ years · distributed systems, Java/Spring Boot, Kubernetes &amp; AWS at Fortune 500 scale</div>
     </div>
+  </div>
+  <div class="contact-links">
+    <a href="mailto:rmahidhar39@gmail.com">✉ Email</a>
+    <a href="https://www.linkedin.com/in/mahidhar96" target="_blank" rel="noopener">in LinkedIn</a>
+    <a href="https://github.com/illuri96" target="_blank" rel="noopener">⌥ GitHub</a>
+    <a href="tel:+13142929846">📞 (314) 292-9846</a>
+    <a href="#">📍 St. Louis, MO</a>
+  </div>
+</header>
 
-    <!-- ══════════ CHARTER COMMUNICATIONS ══════════ -->
-    <div class="exp-card" id="charter">
-      <div class="exp-card-header">
-        <div>
-          <div class="exp-company-badge badge-charter">Charter Communications / Spectrum</div>
+<div class="dashboard">
+
+  <!-- ═══ MAIN: EXPERIENCE ═══ -->
+  <div>
+    <div class="panel-title">Experience <span class="hint">— click a role to open the full case study</span></div>
+
+    <a class="exp-card c-charter" href="charter.html" data-modal="1">
+      <div class="exp-top">
+        <div class="exp-titles">
           <div class="exp-role">Software Developer III</div>
-          <div class="exp-meta">St. Louis, MO &nbsp;·&nbsp; Full-time</div>
+          <div class="exp-company">Charter Communications / Spectrum</div>
         </div>
-        <div class="exp-dates">
-          <div class="date-pill">Jan 2022 – Present</div>
-          <div class="duration-label">3+ years</div>
-        </div>
+        <div class="exp-dates">Jan 2022 – Present<br>3+ years</div>
       </div>
-
-      <div class="exp-card-body">
-
-        <!-- Context -->
-        <div class="exp-section-label">About This Role</div>
-        <div class="context-box charter">
-          <strong style="color:#93c5fd;">Charter Communications</strong> is the second-largest cable operator in the US, serving 32 million customers under the <em>Spectrum</em> brand across Internet, TV, and Voice. Delivering Internet to that scale requires an extraordinary amount of backend infrastructure to track product configurations, manage provisioning, and ensure billing accuracy across thousands of geographic franchise areas with different speed tiers, pricing, and CMTS hardware.
-          <br><br>
-          As a <strong style="color:#93c5fd;">Software Developer III</strong>, I owned the design and delivery of the <strong style="color:#93c5fd;">Service Activation</strong> platform — the engineering backbone that orchestrates internet service provisioning, product attribute management, and internal tooling for teams across Product, Billing, Engineering, and Provisioning.
-        </div>
-
-        <!-- What I Built -->
-        <div class="exp-section-label">What I Built — Systems Overview</div>
-
-        <div class="arch-box">
-<span class="hl-blue">┌─────────────────────────────────────────────────────────────────────┐</span>
-<span class="hl-blue">│                   CHARTER SERVICE ACTIVATION PLATFORM               │</span>
-<span class="hl-blue">└─────────────────────────────────────────────────────────────────────┘</span>
-
-<span class="hl-green">  ┌─────────────────────────────────┐</span>
-  │  <span class="hl-green">Plan of Record (POR) Platform</span>   │  ← 15 microservices, single source of truth
-  │  Internet product attributes    │    for all internet product data
-<span class="hl-green">  └───────────┬─────────────────────┘</span>
-              │
-<span class="hl-blue">  ┌───────────▼─────────────────────┐</span>
-  │  <span class="hl-blue">Service Activation Console</span>       │  ← Admin UI: OAuth2 credentials,
-  │  (sa-ui)                        │    RBAC, feature flags, rules engine
-<span class="hl-blue">  └───────────┬─────────────────────┘</span>
-              │
-<span class="hl-purple">  ┌───────────▼─────────────────────┐</span>
-  │  <span class="hl-purple">sa-authorization-server</span>          │  ← Custom OAuth2 token service,
-  │  JWT client credentials          │    secures all SA microservices
-<span class="hl-purple">  └───────────┬─────────────────────┘</span>
-              │
-<span class="hl-orange">  ┌───────────▼─────────────────────┐</span>
-  │  <span class="hl-orange">sa-config (Shared Library)</span>       │  ← Shared security, tracing,
-  │  OpenTelemetry · Resilience4j   │    metrics, circuit breakers
-<span class="hl-orange">  └───────────┬─────────────────────┘</span>
-              │
-<span class="hl-red">  ┌───────────▼─────────────────────┐</span>
-  │  <span class="hl-red">Kafka Event Backbone</span>             │  ← Domain events, data streams,
-  │  Inter-service · Data · Jobs    │    async job/notification processing
-<span class="hl-red">  └───────────┬─────────────────────┘</span>
-              │
-<span class="hl-pink">  ┌───────────▼─────────────────────┐</span>
-  │  <span class="hl-pink">AI Agent Layer (Kiro)</span>            │  ← Autonomous agents automating
-  │  Claude · GPT · Gemini · OSS    │    CI/CD, DB, and code workflows
-<span class="hl-pink">  └───────────┬─────────────────────┘</span>
-              │
-<span class="hl-yellow">  ┌───────────▼──────────────────────────────────────────┐</span>
-  │  <span class="hl-yellow">Kubernetes Clusters</span>  dev │ preprod │ prod            │
-  │  20+ services · Ingress · HPA · Sealed Secrets      │
-<span class="hl-yellow">  └──────────────────────────────────────────────────────┘</span>
-
-  Downstream systems: UIM · PS · SAT · NONPAY · TIPSY · IS
-        </div>
-
-        <!-- Detailed Work -->
-        <div class="exp-section-label">Detailed Contributions</div>
-        <ul class="work-list">
-          <li>
-            <strong>Plan of Record (POR) Platform:</strong> Architected Charter's master data platform for Internet product attributes — a 15-microservice distributed system that serves as the authoritative record for every internet product configuration: speed tiers, pricing, CMTS parameters, and franchise-specific rules. This is the single source of truth consumed by Product, Billing, Engineering, and Provisioning teams across the organization.
-          </li>
-          <li style="border-left:2px solid var(--agent); padding-left:18px; margin-left:-2px;">
-            <strong style="color:#f0abfc;">AI Agent Engineering (Kiro):</strong> Designed and deployed autonomous coding agents using Kiro — building custom agent skills and Model Context Protocol (MCP) server integrations that operate across multiple foundation models (Claude, GPT, Gemini, and self-hosted open-source LLMs). Agents automate CI/CD pipeline changes, database schema/query work, and code implementation across the Service Activation platform, extending engineering capacity beyond manual, single-model tooling.
-          </li>
-          <li>
-            <strong>Service Activation Console (sa-ui):</strong> Designed and owned the centralized admin platform that controls the security credentials, user access, feature flags, and rules configurations for 6 downstream systems. Built using Spring Boot + Thymeleaf + Bootstrap 5 + PostgreSQL. Engineers across Charter use this UI to manage role-based access (Viewer, Admin, Supervisor), toggle feature flags per environment, and configure rules engine logic without code changes.
-          </li>
-          <li>
-            <strong>Custom OAuth2 Authorization Server (sa-authorization-server):</strong> Built a dedicated OAuth2 token service from the ground up using Spring Security. Issues JWT client credentials for all Service Activation microservices, enforcing authenticated inter-service communication across 20+ endpoints. This replaced implicit trust between services with cryptographic proof of identity on every request.
-          </li>
-          <li>
-            <strong>POR Console Application:</strong> Delivered the full-stack POR management interface using Spring Boot, Thymeleaf, and Bootstrap 5 — role-based dashboards, bulk CSV/Excel data import-export (Apache POI), real-time analytics views, and audit logging for 100+ enterprise users spanning Engineering, Product, and Billing departments.
-          </li>
-          <li>
-            <strong>Multi-Level Maven Parent POM Architecture:</strong> Designed a hierarchical Maven dependency structure (sa-dependencies → sa-starter-parent → sa-config → 15+ services) that enforces consistent library versions, security patches, Java toolchain settings, and build plugins across every service in the platform — eliminating dependency drift and reducing CVE remediation from per-service work to a single parent update.
-          </li>
-          <li>
-            <strong>Platform Migrations:</strong> Led two sequential Java/Spring Boot upgrades: Java 8/Spring Boot 2.7 → Java 17/Spring Boot 3.x (with Jakarta EE namespace migration), then → Java 21 (leveraging Project Loom virtual threads, ZGC garbage collection, HTTP/2, and TLSv1.3). These migrations improved throughput under high concurrency and reduced latency outliers.
-          </li>
-          <li>
-            <strong>Shared Infrastructure Library (sa-config):</strong> Engineered a reusable "infrastructure as code" library that any service in the platform can include to automatically get: OAuth2/JWT security filters, OpenTelemetry distributed tracing (with OTLP export), Micrometer/Prometheus metrics, Resilience4j circuit breakers + bulkhead isolation, and Spring Boot Admin registration — reducing per-service observability setup from days to minutes.
-          </li>
-          <li>
-            <strong>Kubernetes Infrastructure:</strong> Designed and deployed the entire Kubernetes cluster topology for 20+ services — multi-environment (dev/preprod/prod), with Ingress routing, HorizontalPodAutoscalers for traffic-based scaling, ConfigMaps for environment-specific config, Sealed Secrets for encrypted secret management, RBAC policies for service account isolation, and LimitRanges for resource governance.
-          </li>
-          <li>
-            <strong>GitLab CI/CD Pipelines:</strong> Authored a shared library-cicd.yml template adopted by all services — automating Maven compilation, Docker image builds, Artifactory artifact pushes, and Helm chart-based Kubernetes deployments across all environments with zero manual intervention. One pipeline file, all services.
-          </li>
-          <li>
-            <strong>PostgreSQL Data Architecture:</strong> Owned the database design across 3 phased production deployments — schemas for franchise data, CMTS node configurations, and zipcode-to-product mappings. Built materialized views for fast reporting, pg_cron scheduled jobs for data refresh, stored functions for ETL logic, and AWS S3 export integration for downstream marketing systems.
-          </li>
-          <li>
-            <strong>Kafka Event Backbone:</strong> Engineered an Apache Kafka-based event backbone for the POR/Service Activation platform — publishing and consuming domain events for inter-service communication, streaming franchise, CMTS, and zipcode data changes to downstream consumers, and decoupling asynchronous job and notification processing across dev/preprod/prod.
-          </li>
-          <li>
-            <strong>Enterprise SSO (SAML 2.0):</strong> Integrated Charter's corporate identity provider using SAML 2.0 federation, then packaged the implementation as the reusable sa-sso-authorization library. Adopted by 6+ internal applications, this became the standard for SSO across the Service Activation organization.
-          </li>
-          <li>
-            <strong>Production Observability:</strong> Built Kubernetes dashboards integrated with Splunk for centralized log aggregation, enabling real-time production debugging. Created a multi-environment version tracking dashboard that scrapes Eureka service discovery to show deployed versions, health status, and build timestamps across all clusters — cutting incident investigation time significantly.
-          </li>
-          <li>
-            <strong>Data Pipelines &amp; Cloud Storage:</strong> Engineered bulk data import/export pipelines with validation, CSV/Excel processing, and AWS S3 multi-bucket integration using AWS SDK v2 for POR data exports and database marketing feeds. Containerized 4 Inventory Services (order-enhancement, nonpay-handler, order-close, seasonal-handler) into Kubernetes with NGINX Ingress routing.
-          </li>
-          <li>
-            <strong>JVM Performance Optimization:</strong> Tuned JVM configurations with G1GC/ZGC settings (-Xmx2g, -XX:MaxGCPauseMillis=200, string deduplication, tiered compilation) and configured Tomcat virtual thread pools (2,000 max connections) — reducing overall memory footprint by 30% and P95 response latency by 35%.
-          </li>
-          <li>
-            <strong>Security Hardening:</strong> Implemented OWASP HTML Sanitizer for XSS prevention, session cookie hardening (HttpOnly + Secure + SameSite=Strict flags), and input validation filters — passing Charter's enterprise security audit with zero critical findings. Configured AWS SES for pipeline failure email alerts across dev/preprod/prod with SMTP-over-TLS.
-          </li>
-        </ul>
-
-        <!-- Achievements -->
-        <div class="exp-section-label">Key Achievements</div>
-        <div class="achievements">
-          <div class="ach"><div class="ach-num blue">15</div><div class="ach-desc">microservices<br>architected end-to-end</div></div>
-          <div class="ach"><div class="ach-num green">30%</div><div class="ach-desc">reduction in<br>memory footprint</div></div>
-          <div class="ach"><div class="ach-num orange">35%</div><div class="ach-desc">improvement in<br>P95 response time</div></div>
-          <div class="ach"><div class="ach-num purple">20+</div><div class="ach-desc">Kubernetes services<br>across 3 environments</div></div>
-          <div class="ach"><div class="ach-num blue">100+</div><div class="ach-desc">enterprise users<br>on POR Console</div></div>
-          <div class="ach"><div class="ach-num green">0</div><div class="ach-desc">critical findings<br>in security audits</div></div>
-        </div>
-
-        <!-- Tech Stack -->
-        <div class="exp-section-label">Technology Stack</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-java">Java 8 / 17 / 21</span>
-          <span class="tech-tag tech-spring">Spring Boot 3.x</span>
-          <span class="tech-tag tech-spring">Spring Cloud</span>
-          <span class="tech-tag tech-spring">Spring Security / OAuth2</span>
-          <span class="tech-tag tech-front">Thymeleaf</span>
-          <span class="tech-tag tech-front">Bootstrap 5</span>
-          <span class="tech-tag tech-db">PostgreSQL</span>
-          <span class="tech-tag tech-db">JPA / Hibernate</span>
-          <span class="tech-tag tech-db">Redis</span>
-          <span class="tech-tag tech-infra">Kubernetes</span>
-          <span class="tech-tag tech-infra">Helm</span>
-          <span class="tech-tag tech-infra">Docker</span>
-          <span class="tech-tag tech-infra">NGINX Ingress</span>
-          <span class="tech-tag tech-infra">GitLab CI/CD</span>
-          <span class="tech-tag tech-infra">Artifactory</span>
-          <span class="tech-tag tech-cloud">AWS S3</span>
-          <span class="tech-tag tech-cloud">AWS SES</span>
-          <span class="tech-tag tech-cloud">AWS SDK v2</span>
-          <span class="tech-tag tech-sec">SAML 2.0</span>
-          <span class="tech-tag tech-sec">JWT / OAuth2</span>
-          <span class="tech-tag tech-sec">OWASP HTML Sanitizer</span>
-          <span class="tech-tag tech-obs">OpenTelemetry</span>
-          <span class="tech-tag tech-obs">Prometheus / Micrometer</span>
-          <span class="tech-tag tech-obs">Splunk</span>
-          <span class="tech-tag tech-obs">Spring Boot Admin</span>
-          <span class="tech-tag tech-obs">Eureka</span>
-          <span class="tech-tag tech-spring">Resilience4j</span>
-          <span class="tech-tag tech-spring">OpenFeign</span>
-          <span class="tech-tag tech-infra">Maven Multi-Module</span>
-          <span class="tech-tag tech-infra">Apache POI</span>
-          <span class="tech-tag tech-msg">Apache Kafka</span>
-          <span class="tech-tag tech-agent">Kiro</span>
-          <span class="tech-tag tech-agent">Model Context Protocol</span>
-          <span class="tech-tag tech-agent">Claude</span>
-          <span class="tech-tag tech-agent">GPT</span>
-          <span class="tech-tag tech-agent">Gemini</span>
-          <span class="tech-tag tech-agent">Open-Source LLMs</span>
-        </div>
-
+      <div class="exp-arch">
+        <b>Architecture:</b> 15-microservice platform on a shared Maven/OAuth2/observability backbone —
+        custom OAuth2/JWT authorization server, a Kafka event bus decoupling inter-service and async
+        workflows, and Kubernetes across dev/preprod/prod for 20+ services.
       </div>
-    </div><!-- /charter card -->
+      <ul class="exp-bullets">
+        <li><b>Plan of Record (POR):</b> architected the 15-service source of truth for internet product data, consumed org-wide by Product, Billing, Engineering &amp; Provisioning.</li>
+        <li><b>Security &amp; shared infra:</b> built sa-authorization-server (OAuth2/JWT) and the sa-config shared library (tracing, metrics, circuit breakers) adopted across 15+ services.</li>
+        <li><b>Event backbone:</b> engineered a Kafka-based domain event bus streaming franchise/CMTS/zipcode data and decoupling async job processing.</li>
+        <li><b>AI agent layer:</b> designed and deployed autonomous coding agents (Kiro, MCP) across Claude/GPT/Gemini/OSS models to automate CI/CD, DB, and code-delivery work.</li>
+        <li><b>Platform migrations:</b> led Java 8/Spring Boot 2.7 → Java 17/21, enabling virtual threads, ZGC, and HTTP/2 across the platform.</li>
+      </ul>
+      <div class="exp-bottom">
+        <div class="exp-tags">
+          <span class="tags-label">Skills:</span>
+          <span class="skill">Java / Spring Boot</span><span class="skill">Kubernetes</span><span class="skill">Kafka</span><span class="skill">OAuth2 / JWT</span><span class="skill">AI Agents · MCP</span><span class="skill">PostgreSQL</span><span class="skill">GitLab CI/CD</span>
+        </div>
+        <div class="view-link">Full case study →</div>
+      </div>
+    </a>
 
-
-    <!-- ══════════ WELLS FARGO ══════════ -->
-    <div class="exp-card" id="wells-fargo">
-      <div class="exp-card-header">
-        <div>
-          <div class="exp-company-badge badge-wf">Wells Fargo</div>
+    <a class="exp-card c-wf" href="wells-fargo.html" data-modal="1">
+      <div class="exp-top">
+        <div class="exp-titles">
           <div class="exp-role">Senior Software Engineer</div>
-          <div class="exp-meta">St. Louis, MO &nbsp;·&nbsp; Full-time</div>
+          <div class="exp-company">Wells Fargo</div>
         </div>
-        <div class="exp-dates">
-          <div class="date-pill">Oct 2020 – Dec 2021</div>
-          <div class="duration-label">14 months</div>
-        </div>
+        <div class="exp-dates">Oct 2020 – Dec 2021<br>14 months</div>
       </div>
-
-      <div class="exp-card-body">
-
-        <div class="exp-section-label">About This Role</div>
-        <div class="context-box wf">
-          <strong style="color:#f87171;">Wells Fargo</strong> is one of the largest US banks, serving over 70 million customers. When customers with delinquent accounts call the Contact Center, representatives need the ability to accept immediate debit card payments over the phone — a capability that requires extreme security (PCI-DSS compliance, Cardholder Data Environment), high reliability (exactly-once payment processing), and high throughput (10,000+ TPS at peak).
-          <br><br>
-          I was the primary engineer behind a new <strong style="color:#f87171;">Pay-by-Phone debit card payment system</strong> built from the ground up — designing both the backend event-driven architecture and the Angular agent UI, deployed on Pivotal Cloud Foundry.
-        </div>
-
-        <div class="exp-section-label">What I Built — System Architecture</div>
-        <div class="arch-box">
-<span class="hl-red">┌──────────────────────────────────────────────────────────┐</span>
-<span class="hl-red">│         WELLS FARGO PAY-BY-PHONE PAYMENT SYSTEM          │</span>
-<span class="hl-red">└──────────────────────────────────────────────────────────┘</span>
-
-  <span class="hl-purple">Contact Center Agent</span>
-       │  (Angular GUI with RBAC + real-time validation)
-       ▼
-<span class="hl-blue">  ┌────────────────────────────────────┐</span>
-  │  <span class="hl-blue">API Gateway</span>                        │  ← OAuth2, rate limiting,
-  │  OAuth2 · Rate Limiting · TLS      │    payload encryption
-<span class="hl-blue">  └────────────┬───────────────────────┘</span>
-               │
-<span class="hl-green">  ┌────────────▼───────────────────────┐</span>
-  │  <span class="hl-green">Payment Order Service</span>              │  ← Eligibility check, order
-  │  Eligibility · Submit · Confirm    │    submission, confirmation
-<span class="hl-green">  └────────────┬───────────────────────┘</span>
-               │
-               ├──<span class="hl-red">[sync]</span>──▶  <span class="hl-red">ON-US Transaction Engine</span>
-               │            PCI-DSS CDE · same-day debit settlement
-               │            (agent waits on this call for confirmation)
-               │
-               └──<span class="hl-orange">[async]</span>─▶  <span class="hl-orange">Kafka Event Bus</span>  (exactly-once · 10,000+ TPS)
-                            │
-                            ▼
-                            Email confirmation + downstream consumers
-                            (fire-and-forget — never blocks the agent UI)
-
-  Deployed on Pivotal Cloud Foundry · Blue-Green · Zero Downtime
-  PCI-DSS CDE · SOX Compliant · 95% test coverage
-
-  <span class="hl-red">[sync]</span>  = caller blocks on response   <span class="hl-orange">[async]</span> = fire-and-forget event
-        </div>
-
-        <div class="exp-section-label">Detailed Contributions</div>
-        <ul class="work-list">
-          <li>
-            <strong>Pay-by-Phone Payment System:</strong> Designed the entire system — from the Angular agent UI to the Kafka-backed payment processing pipeline — enabling Contact Center agents to process same-day ON-US (customer and bank both at Wells Fargo) debit card payments on delinquent accounts, all within a PCI-DSS Cardholder Data Environment (CDE). This type of card data handling has strict regulatory requirements: data must be encrypted at rest and in transit, never logged in plaintext, and strictly access-controlled.
-          </li>
-          <li>
-            <strong>End-to-End Payment Workflow:</strong> Engineered the complete payment flow: (1) validate account delinquency eligibility, (2) capture payment source via the Angular form, (3) submit the ON-US transaction to the payment engine, (4) emit a Kafka event for downstream processing with exactly-once semantics (preventing any duplicate charges), and (5) trigger real-time email confirmation to the account holder. This workflow handles 10,000+ TPS at peak load.
-          </li>
-          <li>
-            <strong>Exactly-Once Kafka Delivery:</strong> Implemented Kafka transactional producers and idempotent consumers to guarantee exactly-once delivery semantics for financial transactions. This is critical — a single duplicate payment charge could result in regulatory penalties, customer harm, and operational overhead. The implementation uses Kafka's transaction coordinator protocol with idempotency keys tied to payment order IDs.
-          </li>
-          <li>
-            <strong>Angular Agent GUI:</strong> Built the agent-facing web application with role-based access control, real-time form validation (debit card format, routing numbers, account eligibility), and live transaction status tracking — reducing average call handle time by giving agents immediate, accurate feedback during the payment flow.
-          </li>
-          <li>
-            <strong>Pivotal Cloud Foundry (PCF) Operations:</strong> Owned the entire PCF deployment topology — configuring auto-scaling policies tied to CPU/memory thresholds, health checks and circuit breakers, and blue-green deployment strategies (new version routes traffic gradually, old version stays live until validation) across dev/UAT/prod for zero-downtime releases.
-          </li>
-          <li>
-            <strong>PCI-DSS &amp; SOX Compliance:</strong> Implemented API gateway security with OAuth2 token validation, rate limiting, and payload encryption meeting Wells Fargo's PCI-DSS and SOX audit requirements. Zero audit findings across two compliance reviews.
-          </li>
-          <li>
-            <strong>Cross-Org Framework Adoption:</strong> Designed the system with clear API contracts and domain models that could be reused beyond the Contact Center. After launch, 3 additional Wells Fargo lines of business adopted the same payment framework — a significant architectural win demonstrating the system's generalizability.
-          </li>
-          <li>
-            <strong>Quality &amp; Observability:</strong> Maintained 95% unit test coverage via JUnit 5 and Mockito, enforced by SonarQube quality gates in the CI/CD pipeline with automated security scanning. Implemented Prometheus metrics + Splunk log aggregation, achieving 50% reduction in mean-time-to-resolution for production incidents.
-          </li>
-        </ul>
-
-        <div class="exp-section-label">Key Achievements</div>
-        <div class="achievements">
-          <div class="ach"><div class="ach-num red">10K+</div><div class="ach-desc">transactions per<br>second at peak load</div></div>
-          <div class="ach"><div class="ach-num green">0</div><div class="ach-desc">duplicate payments<br>with exactly-once Kafka</div></div>
-          <div class="ach"><div class="ach-num orange">4</div><div class="ach-desc">lines of business<br>adopted the framework</div></div>
-          <div class="ach"><div class="ach-num purple">95%</div><div class="ach-desc">unit test coverage<br>enforced via SonarQube</div></div>
-          <div class="ach"><div class="ach-num blue">50%</div><div class="ach-desc">reduction in<br>mean-time-to-resolution</div></div>
-          <div class="ach"><div class="ach-num red">0</div><div class="ach-desc">PCI-DSS / SOX<br>audit findings</div></div>
-        </div>
-
-        <div class="exp-section-label">Technology Stack</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-java">Java 11</span>
-          <span class="tech-tag tech-spring">Spring Boot</span>
-          <span class="tech-tag tech-spring">Spring Security</span>
-          <span class="tech-tag tech-front">Angular</span>
-          <span class="tech-tag tech-front">TypeScript</span>
-          <span class="tech-tag tech-msg">Apache Kafka</span>
-          <span class="tech-tag tech-msg">Exactly-Once Semantics</span>
-          <span class="tech-tag tech-infra">Pivotal Cloud Foundry</span>
-          <span class="tech-tag tech-infra">Blue-Green Deployment</span>
-          <span class="tech-tag tech-sec">PCI-DSS / CDE</span>
-          <span class="tech-tag tech-sec">OAuth2</span>
-          <span class="tech-tag tech-sec">SOX Compliance</span>
-          <span class="tech-tag tech-obs">Prometheus</span>
-          <span class="tech-tag tech-obs">Splunk</span>
-          <span class="tech-tag tech-test">JUnit 5</span>
-          <span class="tech-tag tech-test">Mockito</span>
-          <span class="tech-tag tech-test">SonarQube</span>
-          <span class="tech-tag tech-infra">Gradle</span>
-        </div>
-
+      <div class="exp-arch">
+        <b>Architecture:</b> event-driven payment path — Angular UI → API gateway → Payment Order Service,
+        splitting a synchronous ON-US settlement call from an async Kafka fan-out (exactly-once) for
+        confirmations and downstream consumers, inside a PCI-DSS Cardholder Data Environment.
       </div>
-    </div><!-- /wf card -->
+      <ul class="exp-bullets">
+        <li><b>Sync/async split:</b> real-time debit settlement in the critical path; Kafka transactional producers + idempotent consumers for exactly-once delivery at 10,000+ TPS.</li>
+        <li><b>Deployment topology:</b> owned Pivotal Cloud Foundry auto-scaling, health checks, circuit breakers, and blue-green releases across dev/UAT/prod.</li>
+        <li><b>Compliance hardening:</b> API gateway OAuth2 validation, rate limiting, and payload encryption — zero PCI-DSS/SOX audit findings across two reviews.</li>
+        <li><b>Reusable design:</b> API contracts and domain models later adopted by 3 additional lines of business.</li>
+      </ul>
+      <div class="exp-bottom">
+        <div class="exp-tags">
+          <span class="tags-label">Skills:</span>
+          <span class="skill">Spring Boot</span><span class="skill">Angular</span><span class="skill">Kafka</span><span class="skill">Pivotal Cloud Foundry</span><span class="skill">OAuth2</span><span class="skill">PCI-DSS / SOX</span>
+        </div>
+        <div class="view-link">Full case study →</div>
+      </div>
+    </a>
 
-
-    <!-- ══════════ VANGUARD ══════════ -->
-    <div class="exp-card" id="vanguard">
-      <div class="exp-card-header">
-        <div>
-          <div class="exp-company-badge badge-vg">Vanguard</div>
+    <a class="exp-card c-vg" href="vanguard.html" data-modal="1">
+      <div class="exp-top">
+        <div class="exp-titles">
           <div class="exp-role">Software Engineer</div>
-          <div class="exp-meta">Malvern, PA &nbsp;·&nbsp; Full-time</div>
+          <div class="exp-company">Vanguard</div>
         </div>
-        <div class="exp-dates">
-          <div class="date-pill">Jun 2019 – Sep 2020</div>
-          <div class="duration-label">15 months</div>
-        </div>
+        <div class="exp-dates">Jun 2019 – Sep 2020<br>15 months</div>
       </div>
-
-      <div class="exp-card-body">
-
-        <div class="exp-section-label">About This Role</div>
-        <div class="context-box vg">
-          <strong style="color:#a78bfa;">Vanguard</strong> manages approximately $10 trillion in assets and is one of the largest providers of index funds and ETFs in the world. Their Fixed Income division manages bond funds — portfolios composed of Treasury bonds, corporate bonds, municipal bonds, and other fixed-rate securities.
-          <br><br>
-          A <strong style="color:#a78bfa;">basket</strong> in Fixed Income represents the target composition of a bond fund — the specific bonds and weights that define what the fund holds. The analytics platform calculates Net Asset Value (NAV), monitors drift from target allocations, and triggers rebalancing operations — all in real time, intra-day, for 500+ portfolios consumed by portfolio managers and trading desks.
-          <br><br>
-          I joined to lead the <strong style="color:#a78bfa;">modernization</strong> of this platform: migrating it from a legacy GemFire (Apache Geode) in-memory data grid monolith to a cloud-native AWS microservices architecture.
-        </div>
-
-        <div class="exp-section-label">What I Built — Migration Architecture</div>
-        <div class="arch-box">
-<span class="hl-purple">┌─────────────────────────────────────────────────────────────┐</span>
-<span class="hl-purple">│        VANGUARD FIXED INCOME BASKET ANALYTICS PLATFORM      │</span>
-<span class="hl-purple">└─────────────────────────────────────────────────────────────┘</span>
-
-  <span class="hl-red">BEFORE:</span>  GemFire Monolith → tightly coupled · slow batch · hard to scale
-
-  <span class="hl-green">AFTER:</span>   Cloud-Native AWS Microservices:
-
-  <span class="hl-orange">Financial Data Sources</span>: Bloomberg feeds · Internal systems
-       │
-  <span class="hl-blue">   ┌───▼──────────────────────────────┐</span>
-     │  <span class="hl-blue">Schema Validation Framework</span>      │  ← Dynamic, per-provider schemas
-     │  New provider onboarding: days   │    (was: weeks)
-  <span class="hl-blue">   └───┬──────────────────────────────┘</span>
-        │
-  <span class="hl-green">   ┌───▼──────────────────────────────┐</span>
-     │  <span class="hl-green">AWS SQS/SNS Event Pipelines</span>      │  ← Decoupled async processing
-     │  Independent scaling             │    per basket calculation service
-  <span class="hl-green">   └───┬──────────────────────────────┘</span>
-        │
-  <span class="hl-purple">   ┌───▼──────────────────────────────┐</span>
-     │  <span class="hl-purple">AWS Step Functions ETL</span>            │  ← Multi-stage orchestration:
-     │  Extract · Rebalance · Notify   │    extract → compute → notify
-  <span class="hl-purple">   └───┬──────────────────────────────┘</span>
-        │
-  <span class="hl-orange">   ┌───▼──────────────────────────────┐</span>
-     │  <span class="hl-orange">Caffeine Cache + Thread Pools</span>    │  ← 40% faster batch processing
-     │  500+ portfolios end-of-day     │    Async executor optimizations
-  <span class="hl-orange">   └───┬──────────────────────────────┘</span>
-        │
-  <span class="hl-blue">   ┌───▼──────────────────────────────┐</span>
-     │  <span class="hl-blue">AWS Kinesis → RDS/S3</span>             │  ← Real-time NAV, 99.9% uptime
-     │  Portfolio Managers · Trading   │    intra-day basket data
-  <span class="hl-blue">   └──────────────────────────────────┘</span>
-        </div>
-
-        <div class="exp-section-label">Detailed Contributions</div>
-        <ul class="work-list">
-          <li>
-            <strong>Platform Modernization (GemFire → AWS):</strong> Led the decomposition of a monolithic GemFire (Apache Geode) application — an in-memory distributed data grid — into independently deployable Spring Boot microservices on AWS. GemFire, while powerful for in-memory caching, created tight coupling, difficult horizontal scaling, and complex operational overhead. The AWS migration enabled independent scaling of individual basket calculation services based on their specific workloads.
-          </li>
-          <li>
-            <strong>AWS Step Functions ETL Orchestration:</strong> Implemented multi-stage ETL workflows using AWS Step Functions — coordinating data extraction from financial feeds, basket rebalancing computation (determining which bonds to buy/sell to maintain target allocations), and downstream notifications. Step Functions provided built-in retry logic, error handling, and workflow visibility without managing a separate orchestration layer.
-          </li>
-          <li>
-            <strong>40% Batch Processing Improvement:</strong> Optimized end-of-day basket analytics runs — which compute NAV and rebalancing needs for 500+ fixed income portfolios — through Caffeine caching layers (avoiding repeated expensive database lookups for static reference data) and async thread pool executors (parallelizing independent portfolio calculations). Reduced processing time by 40%, enabling earlier availability of results for trading desks.
-          </li>
-          <li>
-            <strong>Asynchronous Event Pipelines (AWS SQS/SNS):</strong> Replaced synchronous service-to-service calls with event-driven AWS SQS/SNS messaging — enabling each basket calculation service to scale independently based on its own queue depth rather than being limited by the slowest upstream service. This pattern also provided natural backpressure and message durability.
-          </li>
-          <li>
-            <strong>Dynamic Schema Validation Framework:</strong> Designed a flexible data ingestion framework capable of validating and transforming data from multiple financial data providers — Bloomberg Terminal feeds, internal Vanguard systems, and third-party sources — each with their own schema formats. Reduced onboarding time for a new data provider from weeks (manual schema mapping) to days (configuration-driven framework). This was a major operational win as Vanguard continuously adds new data sources.
-          </li>
-          <li>
-            <strong>Real-Time NAV Pipelines (AWS Kinesis):</strong> Delivered intra-day basket NAV calculation pipelines using AWS Kinesis Data Streams, feeding real-time price and composition data into AWS RDS (PostgreSQL) and S3 for consumption by portfolio managers and trading desks. Maintained 99.9% uptime for these critical intra-day feeds.
-          </li>
-          <li>
-            <strong>Resilience Patterns:</strong> Architected Resilience4j circuit breaker and bulkhead isolation patterns for inter-service calls — preventing a failure in one analytics microservice (e.g., Bloomberg data fetch timeout) from cascading into failures across the entire platform. Built Bamboo CI/CD pipelines with branch-based promotion through dev/UAT/prod.
-          </li>
-        </ul>
-
-        <div class="exp-section-label">Key Achievements</div>
-        <div class="achievements">
-          <div class="ach"><div class="ach-num purple">40%</div><div class="ach-desc">faster end-of-day<br>batch processing</div></div>
-          <div class="ach"><div class="ach-num blue">500+</div><div class="ach-desc">fixed income<br>portfolios processed</div></div>
-          <div class="ach"><div class="ach-num green">99.9%</div><div class="ach-desc">uptime on real-time<br>NAV pipelines</div></div>
-          <div class="ach"><div class="ach-num orange">Days</div><div class="ach-desc">new data provider<br>onboarding (was weeks)</div></div>
-        </div>
-
-        <div class="exp-section-label">Technology Stack</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-java">Java 11</span>
-          <span class="tech-tag tech-spring">Spring Boot</span>
-          <span class="tech-tag tech-spring">Spring Batch</span>
-          <span class="tech-tag tech-cloud">AWS Step Functions</span>
-          <span class="tech-tag tech-cloud">AWS SQS / SNS</span>
-          <span class="tech-tag tech-cloud">AWS Kinesis</span>
-          <span class="tech-tag tech-cloud">AWS RDS (PostgreSQL)</span>
-          <span class="tech-tag tech-cloud">AWS S3</span>
-          <span class="tech-tag tech-db">PostgreSQL</span>
-          <span class="tech-tag tech-spring">Caffeine Cache</span>
-          <span class="tech-tag tech-spring">Resilience4j</span>
-          <span class="tech-tag tech-infra">Bamboo CI/CD</span>
-          <span class="tech-tag tech-msg">Event-Driven Architecture</span>
-          <span class="tech-tag tech-test">JUnit 5</span>
-          <span class="tech-tag tech-test">Mockito</span>
-        </div>
-
+      <div class="exp-arch">
+        <b>Architecture:</b> migrated a tightly-coupled GemFire in-memory monolith to event-driven AWS
+        microservices — SQS/SNS decoupling independent basket-calculation services, Step Functions
+        orchestrating multi-stage ETL, and Kinesis streaming into RDS/S3.
       </div>
-    </div><!-- /vanguard card -->
+      <ul class="exp-bullets">
+        <li><b>Decomposition:</b> broke the GemFire (Apache Geode) data grid into independently-scalable Spring Boot microservices.</li>
+        <li><b>ETL orchestration:</b> AWS Step Functions coordinating extract → rebalance → notify with built-in retry and visibility.</li>
+        <li><b>Schema framework:</b> dynamic per-provider validation framework, cutting new data-source onboarding from weeks to days.</li>
+        <li><b>Resilience:</b> Resilience4j circuit breakers/bulkheads plus Caffeine caching — 40% faster end-of-day batch processing.</li>
+      </ul>
+      <div class="exp-bottom">
+        <div class="exp-tags">
+          <span class="tags-label">Skills:</span>
+          <span class="skill">AWS Step Functions</span><span class="skill">SQS/SNS</span><span class="skill">Kinesis</span><span class="skill">Spring Boot</span><span class="skill">PostgreSQL</span><span class="skill">Resilience4j</span>
+        </div>
+        <div class="view-link">Full case study →</div>
+      </div>
+    </a>
 
-
-    <!-- ══════════ THE PLAY ══════════ -->
-    <div class="exp-card" id="the-play">
-      <div class="exp-card-header">
-        <div>
-          <div class="exp-company-badge badge-play">The Play — Startup</div>
+    <a class="exp-card c-play" href="the-play.html" data-modal="1">
+      <div class="exp-top">
+        <div class="exp-titles">
           <div class="exp-role">Software Developer</div>
-          <div class="exp-meta">Hyderabad, India &nbsp;·&nbsp; Startup</div>
+          <div class="exp-company">The Play (Startup)</div>
         </div>
-        <div class="exp-dates">
-          <div class="date-pill">Jun 2016 – Aug 2018</div>
-          <div class="duration-label">~2 years</div>
-        </div>
+        <div class="exp-dates">Jun 2016 – Aug 2018<br>~2 years</div>
       </div>
-
-      <div class="exp-card-body">
-
-        <div class="exp-section-label">About This Role</div>
-        <div class="context-box play">
-          <strong style="color:#34d399;">The Play</strong> was a sports-tech startup in Hyderabad, India — building an online marketplace for booking sports facilities (badminton courts, football grounds, cricket nets, etc.) across the city. The platform connected facility owners with players looking to book slots, handling real-time availability, reservations, and payments.
-        </div>
-
-        <div class="exp-section-label">What I Built — System Architecture</div>
-        <div class="arch-box">
-<span class="hl-green">┌──────────────────────────────────────────────────┐</span>
-<span class="hl-green">│         THE PLAY — SPORTS BOOKING PLATFORM        │</span>
-<span class="hl-green">└──────────────────────────────────────────────────┘</span>
-
-  Player / Facility Owner (Browser)
-       │  React.js SPA — search, real-time availability, checkout
-       ▼
-<span class="hl-blue">  ┌────────────────────────────────────┐</span>
-  │  <span class="hl-blue">Node.js / Express REST API</span>        │  ← auth, booking rules,
-  │  Booking · Availability · Payments │    slot-conflict checks
-<span class="hl-blue">  └────────────┬───────────────────────┘</span>
-               │  reads/writes on every booking
-               ▼
-<span class="hl-purple">  ┌────────────────────────────────────┐</span>
-  │  <span class="hl-purple">MongoDB</span>                           │  ← facilities, time-slot
-  │  Facilities · Slots · Bookings     │    inventory + user accounts
-<span class="hl-purple">  └────────────────────────────────────┘</span>
-
-  Solo-built end-to-end: schema design, API, and frontend for a live
-  multi-venue marketplace — real-time slot availability was the core
-  concurrency problem (preventing double-booking the same slot).
-        </div>
-
-        <div class="exp-section-label">Detailed Contributions</div>
-        <ul class="work-list">
-          <li>
-            <strong>Full-Stack Booking Platform:</strong> Designed and built the complete web application from scratch using React.js for the frontend, Node.js/Express for the REST API backend, and MongoDB as the primary database. The platform handled sports facility discovery, real-time slot availability, booking flows, and payment integration for venues across Hyderabad — one of India's largest cities with a thriving sports culture.
-          </li>
-          <li>
-            <strong>Real-Time Slot Availability:</strong> Designed the MongoDB schema and API-level checks to prevent double-booking the same facility slot under concurrent requests — the core data-consistency problem for a multi-venue marketplace with no dedicated ops team to catch conflicts manually.
-          </li>
-        </ul>
-
-        <div class="exp-section-label">Technology Stack</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-front">React.js</span>
-          <span class="tech-tag tech-java">Node.js</span>
-          <span class="tech-tag tech-spring">Express.js</span>
-          <span class="tech-tag tech-db">MongoDB</span>
-          <span class="tech-tag tech-front">HTML5 / CSS3</span>
-          <span class="tech-tag tech-front">JavaScript (ES6+)</span>
-        </div>
-
+      <div class="exp-arch">
+        <b>Architecture:</b> React SPA → Node.js/Express REST API → MongoDB, with API-level concurrency
+        checks guarding slot inventory against double-booking under simultaneous requests.
       </div>
-    </div><!-- /play card -->
-
-  </div><!-- /experience -->
-
-
-  <!-- ─────────────────────────────────────
-       SKILLS
-  ───────────────────────────────────── -->
-  <div class="mb-60" id="skills">
-    <div class="section-title">Technical Skills</div>
-    <div class="skills-section">
-
-      <div class="skill-group" style="border-color: var(--agent);">
-        <div class="skill-group-title" style="color:#f0abfc;">AI &amp; Agentic Engineering</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-agent">Kiro</span>
-          <span class="tech-tag tech-agent">Model Context Protocol (MCP)</span>
-          <span class="tech-tag tech-agent">Autonomous Coding Agents</span>
-          <span class="tech-tag tech-agent">Agent Skills</span>
-          <span class="tech-tag tech-agent">Multi-Model Integration</span>
-          <span class="tech-tag tech-agent">Claude</span>
-          <span class="tech-tag tech-agent">GPT</span>
-          <span class="tech-tag tech-agent">Gemini</span>
-          <span class="tech-tag tech-agent">Open-Source LLMs</span>
-          <span class="tech-tag tech-agent">Prompt Engineering</span>
+      <ul class="exp-bullets">
+        <li><b>Concurrency design:</b> solo-designed the schema and booking logic preventing two customers from claiming the same facility slot — the platform's core consistency problem.</li>
+        <li><b>Full-stack build:</b> built the entire product — frontend, API, database, and payment integration — for a live multi-venue marketplace with no dedicated ops team.</li>
+      </ul>
+      <div class="exp-bottom">
+        <div class="exp-tags">
+          <span class="tags-label">Skills:</span>
+          <span class="skill">React.js</span><span class="skill">Node.js / Express</span><span class="skill">MongoDB</span>
         </div>
+        <div class="view-link">Full case study →</div>
       </div>
+    </a>
+  </div>
 
-      <div class="skill-group">
-        <div class="skill-group-title">Languages &amp; Frameworks</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-java">Java 8</span>
-          <span class="tech-tag tech-java">Java 11</span>
-          <span class="tech-tag tech-java">Java 17</span>
-          <span class="tech-tag tech-java">Java 21</span>
-          <span class="tech-tag tech-spring">Spring Boot</span>
-          <span class="tech-tag tech-spring">Spring Cloud</span>
-          <span class="tech-tag tech-spring">Spring Security</span>
-          <span class="tech-tag tech-spring">Spring Batch</span>
-          <span class="tech-tag tech-java">Node.js</span>
-          <span class="tech-tag tech-java">TypeScript</span>
-          <span class="tech-tag tech-java">JavaScript (ES6+)</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">Frontend</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-front">React.js</span>
-          <span class="tech-tag tech-front">Angular</span>
-          <span class="tech-tag tech-front">Thymeleaf</span>
-          <span class="tech-tag tech-front">Bootstrap 5</span>
-          <span class="tech-tag tech-front">Redux</span>
-          <span class="tech-tag tech-front">HTML5</span>
-          <span class="tech-tag tech-front">CSS3</span>
-          <span class="tech-tag tech-front">jQuery</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">Databases &amp; Caching</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-db">PostgreSQL</span>
-          <span class="tech-tag tech-db">Oracle</span>
-          <span class="tech-tag tech-db">MySQL</span>
-          <span class="tech-tag tech-db">MongoDB</span>
-          <span class="tech-tag tech-db">Redis</span>
-          <span class="tech-tag tech-spring">Caffeine Cache</span>
-          <span class="tech-tag tech-db">JPA / Hibernate</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">Cloud &amp; Infrastructure</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-cloud">AWS S3</span>
-          <span class="tech-tag tech-cloud">AWS RDS</span>
-          <span class="tech-tag tech-cloud">AWS SQS/SNS</span>
-          <span class="tech-tag tech-cloud">AWS Lambda</span>
-          <span class="tech-tag tech-cloud">AWS Kinesis</span>
-          <span class="tech-tag tech-cloud">AWS Step Functions</span>
-          <span class="tech-tag tech-cloud">AWS SES</span>
-          <span class="tech-tag tech-cloud">Azure</span>
-          <span class="tech-tag tech-cloud">GCP</span>
-          <span class="tech-tag tech-infra">Kubernetes</span>
-          <span class="tech-tag tech-infra">Docker</span>
-          <span class="tech-tag tech-infra">Helm</span>
-          <span class="tech-tag tech-infra">PCF</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">DevOps &amp; CI/CD</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-infra">GitLab CI/CD</span>
-          <span class="tech-tag tech-infra">Jenkins</span>
-          <span class="tech-tag tech-infra">Bamboo</span>
-          <span class="tech-tag tech-infra">Artifactory</span>
-          <span class="tech-tag tech-infra">Maven</span>
-          <span class="tech-tag tech-infra">Gradle</span>
-          <span class="tech-tag tech-infra">NGINX</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">Messaging &amp; Architecture</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-msg">Apache Kafka</span>
-          <span class="tech-tag tech-msg">RabbitMQ</span>
-          <span class="tech-tag tech-msg">Event-Driven Architecture</span>
-          <span class="tech-tag tech-spring">Resilience4j</span>
-          <span class="tech-tag tech-spring">Circuit Breaker</span>
-          <span class="tech-tag tech-spring">Eureka</span>
-          <span class="tech-tag tech-spring">OpenFeign</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">Security &amp; Compliance</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-sec">OAuth2</span>
-          <span class="tech-tag tech-sec">JWT</span>
-          <span class="tech-tag tech-sec">SAML 2.0</span>
-          <span class="tech-tag tech-sec">PCI-DSS</span>
-          <span class="tech-tag tech-sec">OWASP</span>
-          <span class="tech-tag tech-sec">XSS Prevention</span>
-          <span class="tech-tag tech-sec">SOX</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">Observability &amp; Testing</div>
-        <div class="tech-grid">
-          <span class="tech-tag tech-obs">OpenTelemetry</span>
-          <span class="tech-tag tech-obs">Prometheus</span>
-          <span class="tech-tag tech-obs">Micrometer</span>
-          <span class="tech-tag tech-obs">Splunk</span>
-          <span class="tech-tag tech-obs">ELK Stack</span>
-          <span class="tech-tag tech-obs">CloudWatch</span>
-          <span class="tech-tag tech-test">JUnit 5</span>
-          <span class="tech-tag tech-test">Mockito</span>
-          <span class="tech-tag tech-test">SonarQube</span>
-          <span class="tech-tag tech-test">Selenium</span>
-          <span class="tech-tag tech-test">TDD</span>
-        </div>
-      </div>
-
+  <!-- ═══ SIDEBAR: SKILLS / EDUCATION / AGENTIC ═══ -->
+  <div>
+    <div class="panel-title">Skills</div>
+    <div class="side-block">
+      <div class="skill-row"><b>Languages:</b> <span>Java 8–25, Spring Boot/Cloud, TypeScript, Node.js</span></div>
+      <div class="skill-row"><b>System Design:</b> <span>Distributed Systems, Event-Driven, High-Availability</span></div>
+      <div class="skill-row"><b>Cloud &amp; DevOps:</b> <span>AWS, Azure, GCP, Kubernetes, Docker, GitLab CI/CD</span></div>
+      <div class="skill-row"><b>Data:</b> <span>PostgreSQL, MongoDB, Redis, Kafka, RabbitMQ</span></div>
+      <div class="skill-row"><b>Security:</b> <span>OAuth2, JWT, SAML 2.0, OWASP, PCI-DSS, SOX</span></div>
+      <div class="skill-row"><b>Observability:</b> <span>OpenTelemetry, Prometheus, Splunk, ELK</span></div>
     </div>
-  </div><!-- /skills -->
 
-
-  <!-- ─────────────────────────────────────
-       EDUCATION
-  ───────────────────────────────────── -->
-  <div class="mb-60" id="education">
-    <div class="section-title">Education</div>
-    <div class="edu-grid">
-
-      <div class="edu-card">
-        <div class="edu-degree">Master of Science — Computer Science</div>
-        <div class="edu-school">University of Bridgeport &nbsp;·&nbsp; Bridgeport, CT</div>
-        <div class="edu-dates">Jan 2018 – May 2019</div>
-        <div class="edu-detail">
-          <strong>Coursework:</strong> Distributed Systems, Advanced Algorithms, Cloud Computing, Deep Learning
-          <br><br>
-          <strong>Research:</strong> Neural Network Optimization for autonomous vehicle perception — focused on improving inference latency and accuracy of deep learning models for real-time object detection.
-          <br><br>
-          <strong>Teaching Assistant:</strong> Deep Learning and Neural Networks lab sessions.
-        </div>
+    <div class="panel-title">Education</div>
+    <div class="side-block">
+      <div class="edu-item">
+        <div class="deg">M.S. Computer Science</div>
+        <div class="sch">University of Bridgeport</div>
+        <div class="dt">Jan 2018 – May 2019 · Distributed Systems, Deep Learning</div>
       </div>
-
-      <div class="edu-card">
-        <div class="edu-degree">Bachelor of Technology — Electronics &amp; Communications Engineering</div>
-        <div class="edu-school">JNTU Hyderabad &nbsp;·&nbsp; Hyderabad, India</div>
-        <div class="edu-dates">Oct 2013 – May 2017</div>
-        <div class="edu-detail">
-          <strong>Core Focus:</strong> Microprocessors, Microcontrollers, VLSI Design, Digital Signal Processing, Embedded Systems
-          <br><br>
-          Strong foundation in low-level systems, hardware-software interfaces, and signal processing — skills that inform performance optimization and system design work in software engineering.
-        </div>
+      <div class="edu-item">
+        <div class="deg">B.Tech Electronics &amp; Communications</div>
+        <div class="sch">JNTU Hyderabad</div>
+        <div class="dt">Oct 2013 – May 2017 · VLSI, Embedded Systems, DSP</div>
       </div>
-
     </div>
-  </div><!-- /education -->
 
-
-  <!-- ─────────────────────────────────────
-       AI & AGENTIC ENGINEERING
-  ───────────────────────────────────── -->
-  <div class="mb-48" id="ai-agentic">
-    <div class="section-title">AI &amp; Agentic Engineering</div>
-    <div class="context-box agent" style="background: var(--bg2);">
-      <strong style="color:#f0abfc;">Building autonomous coding agents in production</strong>
-      <br><br>
-      Designing and deploying autonomous coding agents with Kiro — custom agent skills, Model Context Protocol (MCP) server integrations, and multi-agent workflows that operate across multiple foundation models (Claude, GPT, Gemini, and self-hosted open-source LLMs). Applied in production on Charter's Service Activation platform to automate CI/CD pipeline changes, database schema/query work, and code implementation — extending engineering throughput beyond individual, single-model output.
-      <br><br>
-      Grounded in an 8-year backend engineering foundation and a Master's research background in neural network optimization, with particular focus on agent skill design, tool-use patterns, and multi-agent workflow orchestration.
+    <div class="panel-title">AI &amp; Agentic Engineering</div>
+    <div class="side-block agent-block">
+      <div class="panel-title-inline">Designing &amp; maintaining autonomous agent systems in production</div>
+      <p>
+        Applied on Charter's Service Activation platform to automate CI/CD, database, and code-delivery
+        work across Claude, GPT, Gemini, and self-hosted OSS models — grounded in an 8-year engineering
+        foundation and Master's research in neural network optimization.
+      </p>
+      <ul class="agent-list">
+        <li><b>Graph-based orchestration:</b> models multi-agent workflows as directed graphs (LangGraph-style state graphs) — nodes for agent/tool steps, conditional edges for branching, retries, and human-in-the-loop checkpoints — instead of brittle linear chains.</li>
+        <li><b>MCP as the graph's edges:</b> Model Context Protocol servers expose CI/CD, database, and code-delivery tools as callable nodes, letting the same graph run interchangeably across foundation models.</li>
+        <li><b>Agent lifecycle &amp; maintenance:</b> versions agent skills/prompts, regression-tests behavior before rollout, and traces tool-call/decision paths in production — treating agents as maintained software with rollback paths, not one-off scripts.</li>
+        <li><b>Model &amp; context strategy:</b> model routing by task for cost/latency/quality tradeoffs, context engineering (context-window budget vs. tool-retrieved data), and guardrails/approval gates on high-risk actions (DB writes, deploys).</li>
+      </ul>
     </div>
   </div>
 
-</div><!-- /main -->
+</div>
 
-<!-- ═══════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════ -->
-<footer>
-  <div style="margin-bottom:10px;">
-    <a href="mailto:rmahidhar39@gmail.com">rmahidhar39@gmail.com</a>
-    &nbsp;·&nbsp;
-    <a href="https://www.linkedin.com/in/mahidhar96" target="_blank">LinkedIn</a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/illuri96" target="_blank">GitHub</a>
-    &nbsp;·&nbsp;
-    (314) 292-9846
-    &nbsp;·&nbsp;
-    St. Louis, MO
-  </div>
-  <div style="color:#484f58; font-size:12px;">Sai Mahidhar Reddy Illuri — Senior Full Stack Software Engineer</div>
+<footer class="bottom">
+  <a href="mailto:rmahidhar39@gmail.com">rmahidhar39@gmail.com</a>·
+  <a href="https://www.linkedin.com/in/mahidhar96" target="_blank" rel="noopener">LinkedIn</a>·
+  <a href="https://github.com/illuri96" target="_blank" rel="noopener">GitHub</a>· (314) 292-9846 · St. Louis, MO
 </footer>
+
+<!-- ═══ CASE STUDY MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close case study">×</button>
+    <iframe id="modalFrame" src="about:blank" title="Case study"></iframe>
+  </div>
+</div>
+
+<script>
+(function () {
+  var overlay = document.getElementById('modalOverlay');
+  var frame = document.getElementById('modalFrame');
+  var closeBtn = document.getElementById('modalClose');
+
+  function openModal(src) {
+    frame.src = src;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    overlay.classList.remove('open');
+    frame.src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('a[data-modal]').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let modifier-clicks open a real new tab
+      e.preventDefault();
+      openModal(card.getAttribute('href'));
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'closeCaseStudy') closeModal();
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wells Fargo — Case Study | Sai Mahidhar Reddy Illuri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css">
+<style> :root { --c: var(--wf); --c2: #f87171; --cbg: var(--wf-bg); } </style>
+</head>
+<body>
+
+<div class="deck-bar">
+  <a class="back js-portfolio-link" href="index.html">← Back to Portfolio</a>
+  <div class="counter"><span id="curNum">1</span> / <span id="totalNum">7</span></div>
+</div>
+
+<div class="deck">
+
+  <!-- 1: TITLE -->
+  <section class="slide active">
+    <div class="slide-inner title-slide">
+      <span class="badge">Wells Fargo</span>
+      <h1>Senior Software Engineer</h1>
+      <div class="meta">Oct 2020 – Dec 2021 &nbsp;·&nbsp; St. Louis, MO &nbsp;·&nbsp; 14 months</div>
+      <p class="hook">
+        Primary engineer behind a new <strong>Pay-by-Phone debit card payment system</strong> built from the ground
+        up — backend event-driven architecture and Angular agent UI, deployed on Pivotal Cloud Foundry inside a
+        PCI-DSS Cardholder Data Environment.
+      </p>
+      <div class="hint">→ Use the arrow keys or the controls below to move through this case study</div>
+    </div>
+  </section>
+
+  <!-- 2: ABOUT -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">About This Role</div>
+      <h2>70 million customers, zero room for duplicate charges</h2>
+      <div class="context-box">
+        <strong style="color:#f87171;">Wells Fargo</strong> is one of the largest US banks, serving over 70 million customers. When customers with delinquent accounts call the Contact Center, representatives need the ability to accept immediate debit card payments over the phone — a capability that requires extreme security (PCI-DSS compliance, Cardholder Data Environment), high reliability (exactly-once payment processing), and high throughput (10,000+ TPS at peak).
+        <br><br>
+        I was the primary engineer behind a new <strong style="color:#f87171;">Pay-by-Phone debit card payment system</strong> built from the ground up — designing both the backend event-driven architecture and the Angular agent UI, deployed on Pivotal Cloud Foundry.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3: ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">What I Built</div>
+      <h2>System Architecture</h2>
+      <div class="arch-box">
+<span class="hl-red">┌──────────────────────────────────────────────────────────┐</span>
+<span class="hl-red">│         WELLS FARGO PAY-BY-PHONE PAYMENT SYSTEM          │</span>
+<span class="hl-red">└──────────────────────────────────────────────────────────┘</span>
+
+  <span class="hl-purple">Contact Center Agent</span>
+       │  (Angular GUI with RBAC + real-time validation)
+       ▼
+<span class="hl-blue">  ┌────────────────────────────────────┐</span>
+  │  <span class="hl-blue">API Gateway</span>                        │  ← OAuth2, rate limiting,
+  │  OAuth2 · Rate Limiting · TLS      │    payload encryption
+<span class="hl-blue">  └────────────┬───────────────────────┘</span>
+               │
+<span class="hl-green">  ┌────────────▼───────────────────────┐</span>
+  │  <span class="hl-green">Payment Order Service</span>              │  ← Eligibility check, order
+  │  Eligibility · Submit · Confirm    │    submission, confirmation
+<span class="hl-green">  └────────────┬───────────────────────┘</span>
+               │
+               ├──<span class="hl-red">[sync]</span>──▶  <span class="hl-red">ON-US Transaction Engine</span>
+               │            PCI-DSS CDE · same-day debit settlement
+               │            (agent waits on this call for confirmation)
+               │
+               └──<span class="hl-orange">[async]</span>─▶  <span class="hl-orange">Kafka Event Bus</span>  (exactly-once · 10,000+ TPS)
+                            │
+                            ▼
+                            Email confirmation + downstream consumers
+                            (fire-and-forget — never blocks the agent UI)
+
+  Deployed on Pivotal Cloud Foundry · Blue-Green · Zero Downtime
+  PCI-DSS CDE · SOX Compliant · 95% test coverage
+
+  <span class="hl-red">[sync]</span>  = caller blocks on response   <span class="hl-orange">[async]</span> = fire-and-forget event</div>
+    </div>
+  </section>
+
+  <!-- 4: CONTRIBUTIONS I -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 1 of 2</div>
+      <h2>Payment System &amp; Reliability</h2>
+      <ul class="work-list">
+        <li><strong>Pay-by-Phone Payment System:</strong> Designed the entire system — from the Angular agent UI to the Kafka-backed payment processing pipeline — enabling Contact Center agents to process same-day ON-US debit card payments on delinquent accounts, all within a PCI-DSS Cardholder Data Environment (CDE).</li>
+        <li><strong>End-to-End Payment Workflow:</strong> Engineered the complete payment flow: eligibility validation → payment submission via Angular form → ON-US transaction submission → Kafka event emission with exactly-once semantics → real-time email confirmation. Handles 10,000+ TPS at peak load.</li>
+        <li><strong>Exactly-Once Kafka Delivery:</strong> Implemented Kafka transactional producers and idempotent consumers to guarantee exactly-once delivery for financial transactions, using the transaction coordinator protocol with idempotency keys tied to payment order IDs — preventing duplicate charges.</li>
+        <li><strong>Angular Agent GUI:</strong> Built the agent-facing web application with role-based access control, real-time form validation (debit card format, routing numbers, account eligibility), and live transaction status tracking — reducing average call handle time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5: CONTRIBUTIONS II -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 2 of 2</div>
+      <h2>Operations, Compliance &amp; Adoption</h2>
+      <ul class="work-list">
+        <li><strong>Pivotal Cloud Foundry (PCF) Operations:</strong> Owned the entire PCF deployment topology — auto-scaling policies, health checks and circuit breakers, and blue-green deployment strategies across dev/UAT/prod for zero-downtime releases.</li>
+        <li><strong>PCI-DSS &amp; SOX Compliance:</strong> Implemented API gateway security with OAuth2 token validation, rate limiting, and payload encryption meeting PCI-DSS and SOX audit requirements. Zero audit findings across two compliance reviews.</li>
+        <li><strong>Cross-Org Framework Adoption:</strong> Designed the system with clear API contracts and domain models reusable beyond the Contact Center. After launch, 3 additional Wells Fargo lines of business adopted the same payment framework.</li>
+        <li><strong>Quality &amp; Observability:</strong> Maintained 95% unit test coverage via JUnit 5 and Mockito, enforced by SonarQube quality gates. Implemented Prometheus metrics + Splunk log aggregation, achieving 50% reduction in mean-time-to-resolution.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6: ACHIEVEMENTS + TECH -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">Impact &amp; Stack</div>
+      <h2>Key Achievements</h2>
+      <div class="achievements" style="margin-bottom:26px;">
+        <div class="ach"><div class="ach-num red">10K+</div><div class="ach-desc">transactions per<br>second at peak load</div></div>
+        <div class="ach"><div class="ach-num green">0</div><div class="ach-desc">duplicate payments<br>with exactly-once Kafka</div></div>
+        <div class="ach"><div class="ach-num orange">4</div><div class="ach-desc">lines of business<br>adopted the framework</div></div>
+        <div class="ach"><div class="ach-num purple">95%</div><div class="ach-desc">unit test coverage<br>enforced via SonarQube</div></div>
+        <div class="ach"><div class="ach-num blue">50%</div><div class="ach-desc">reduction in<br>mean-time-to-resolution</div></div>
+        <div class="ach"><div class="ach-num red">0</div><div class="ach-desc">PCI-DSS / SOX<br>audit findings</div></div>
+      </div>
+      <div class="tech-grid">
+        <span class="tech-tag tech-java">Java 11</span>
+        <span class="tech-tag tech-spring">Spring Boot</span>
+        <span class="tech-tag tech-spring">Spring Security</span>
+        <span class="tech-tag tech-front">Angular</span>
+        <span class="tech-tag tech-front">TypeScript</span>
+        <span class="tech-tag tech-msg">Apache Kafka</span>
+        <span class="tech-tag tech-msg">Exactly-Once Semantics</span>
+        <span class="tech-tag tech-infra">Pivotal Cloud Foundry</span>
+        <span class="tech-tag tech-infra">Blue-Green Deployment</span>
+        <span class="tech-tag tech-sec">PCI-DSS / CDE</span>
+        <span class="tech-tag tech-sec">OAuth2</span>
+        <span class="tech-tag tech-sec">SOX Compliance</span>
+        <span class="tech-tag tech-obs">Prometheus</span>
+        <span class="tech-tag tech-obs">Splunk</span>
+        <span class="tech-tag tech-test">JUnit 5</span>
+        <span class="tech-tag tech-test">Mockito</span>
+        <span class="tech-tag tech-test">SonarQube</span>
+        <span class="tech-tag tech-infra">Gradle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7: NEXT -->
+  <section class="slide">
+    <div class="slide-inner title-slide">
+      <span class="badge">Next Case Study</span>
+      <h1>Vanguard</h1>
+      <p class="hook">Led modernization of a $10T asset manager's Fixed Income Basket Analytics platform — GemFire monolith to cloud-native AWS.</p>
+      <div style="margin-top:24px; display:flex; gap:14px;">
+        <a href="vanguard.html" style="border:1px solid var(--vg); color:#a78bfa; padding:10px 20px; border-radius:8px; font-weight:600;">View Vanguard case study →</a>
+        <a href="index.html" class="js-portfolio-link" style="border:1px solid var(--border); color:var(--text2); padding:10px 20px; border-radius:8px;">← Back to Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="deck-nav">
+  <button id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script src="assets/deck.js"></script>
+</body>
+</html>
