@@ -14,7 +14,7 @@
 
 <div class="deck-bar">
   <a class="back js-portfolio-link" href="index.html">← Back to Portfolio</a>
-  <div class="counter"><span id="curNum">1</span> / <span id="totalNum">9</span></div>
+  <div class="counter"><span id="curNum">1</span> / <span id="totalNum">11</span></div>
 </div>
 
 <div class="deck">
@@ -96,7 +96,38 @@
     </div>
   </section>
 
-  <!-- 4: CONTRIBUTIONS I -->
+  <!-- 4: DATA & DOMAIN ARCHITECTURE -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">System Design &nbsp;·&nbsp; Data Layer</div>
+      <h2>Domain-Decomposed Data Platform</h2>
+      <ul class="work-list">
+        <li><strong>Domain decomposition:</strong> the platform is split into independently deployable services per business entity — product catalog, franchise/market topology, network inventory, territory mapping, initiatives/campaigns — plus dedicated import/export and reconciliation services, instead of one shared database and codebase.</li>
+        <li><strong>Relational modeling:</strong> a normalized schema with many-to-many association tables bridges domains (product × market × franchise × initiative), keeping cross-domain queries flexible without duplicating reference data.</li>
+        <li><strong>Cloud data migration:</strong> re-platformed the data tier from a legacy on-prem RDBMS to a cloud-native PostgreSQL fleet, with a phased cutover designed to protect referential integrity across the cutover window.</li>
+        <li><strong>Caching strategy:</strong> a dedicated per-service cache layer sits in front of hot reference data, invalidated on write, keeping high-read lookups off the primary database during peak load.</li>
+        <li><strong>Compliance by design:</strong> every mutating operation is audit-logged (actor, timestamp, before/after state) with restore/rollback support — a baseline requirement for a system treated as the internet product source of truth.</li>
+        <li><strong>Interchange:</strong> bulk CSV/Excel import-export and scheduled extracts feed downstream analytics, marketing, and BI consumers, alongside secured REST APIs for real-time integrations.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5: PLATFORM & DELIVERY ENGINEERING -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">System Design &nbsp;·&nbsp; Delivery Layer</div>
+      <h2>Enterprise Delivery Platform</h2>
+      <ul class="work-list">
+        <li><strong>Environment topology:</strong> services promote through a multi-stage pipeline (dev → QA → performance → UAT → staging → production), with infrastructure-as-code enforcing environment parity end to end.</li>
+        <li><strong>Progressive delivery:</strong> releases roll out via blue-green for infrastructure-sensitive changes, or canary / canary-mirror with shadow traffic for feature-level risk management — controlled through GitOps rather than manual runbooks.</li>
+        <li><strong>Policy-as-code gates:</strong> every build passes static and dynamic security analysis, dependency/license scanning, and code-quality thresholds before it's eligible for promotion — a failed gate blocks the pipeline, not a person.</li>
+        <li><strong>Secrets handling:</strong> secrets are encrypted at rest in git and reconciled onto the cluster by GitOps tooling, so no plaintext secret ever touches a pipeline log or a person's terminal.</li>
+        <li><strong>Resilience &amp; observability:</strong> downstream calls are wrapped in circuit breakers with defined fallbacks, and every service emits structured logs into a shared platform, so one degraded dependency degrades gracefully instead of cascading.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6: CONTRIBUTIONS I -->
   <section class="slide">
     <div class="slide-inner">
       <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 1 of 3</div>
@@ -111,7 +142,7 @@
     </div>
   </section>
 
-  <!-- 5: CONTRIBUTIONS II -->
+  <!-- 7: CONTRIBUTIONS II -->
   <section class="slide">
     <div class="slide-inner">
       <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 2 of 3</div>
@@ -126,7 +157,7 @@
     </div>
   </section>
 
-  <!-- 6: CONTRIBUTIONS III -->
+  <!-- 8: CONTRIBUTIONS III -->
   <section class="slide">
     <div class="slide-inner">
       <div class="eyebrow">Detailed Contributions &nbsp;·&nbsp; 3 of 3</div>
@@ -142,7 +173,7 @@
     </div>
   </section>
 
-  <!-- 7: ACHIEVEMENTS -->
+  <!-- 9: ACHIEVEMENTS -->
   <section class="slide">
     <div class="slide-inner">
       <div class="eyebrow">Impact</div>
@@ -158,7 +189,7 @@
     </div>
   </section>
 
-  <!-- 8: TECH STACK -->
+  <!-- 10: TECH STACK -->
   <section class="slide">
     <div class="slide-inner">
       <div class="eyebrow">Stack</div>
@@ -205,7 +236,7 @@
     </div>
   </section>
 
-  <!-- 9: NEXT -->
+  <!-- 11: NEXT -->
   <section class="slide">
     <div class="slide-inner title-slide">
       <span class="badge">Next Case Study</span>

@@ -14,9 +14,10 @@
     --bg2:       #161b22;
     --bg3:       #1c2333;
     --border:    #30363d;
-    --text:      #e6edf3;
-    --text2:     #8b949e;
-    --text3:     #58a6ff;
+    --text:      #f0f3f6;
+    --text2:     #9aa4af;
+    --body:      #c3ccd6;
+    --text3:     #6cb0ff;
     --charter:   #2563eb;  --charter-bg:#0c1a3a;
     --wf:        #dc2626;  --wf-bg:     #2d0a0a;
     --vg:        #7c3aed;  --vg-bg:     #1a0d2e;
@@ -28,8 +29,8 @@
     font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
-    font-size: 14px;
+    line-height: 1.55;
+    font-size: 16px;
   }
   a { color: var(--text3); text-decoration: none; }
 
@@ -37,7 +38,7 @@
   header.top {
     background: linear-gradient(120deg, #0d1117 0%, #0c1a3a 55%, #1a0d2e 100%);
     border-bottom: 1px solid var(--border);
-    padding: 22px 28px;
+    padding: 24px 30px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -46,40 +47,40 @@
   }
   .id-block { display: flex; align-items: center; gap: 16px; }
   .avatar {
-    width: 52px; height: 52px; border-radius: 50%;
+    width: 56px; height: 56px; border-radius: 50%;
     background: linear-gradient(135deg, var(--charter), var(--vg));
     display: flex; align-items: center; justify-content: center;
-    font-size: 19px; font-weight: 700; color: #fff;
+    font-size: 20px; font-weight: 700; color: #fff;
     border: 2px solid var(--border); flex: none;
   }
-  .id-text h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
-  .id-text .role { font-size: 12.5px; color: var(--text3); font-weight: 500; margin-top: 1px; }
-  .id-text .tagline { font-size: 12px; color: var(--text2); margin-top: 3px; max-width: 520px; }
+  .id-text h1 { font-size: 23px; font-weight: 700; letter-spacing: -0.2px; }
+  .id-text .role { font-size: 14px; color: var(--text3); font-weight: 500; margin-top: 2px; }
+  .id-text .tagline { font-size: 13.5px; color: var(--body); margin-top: 4px; max-width: 540px; }
   .contact-links { display: flex; gap: 8px; flex-wrap: wrap; }
   .contact-links a {
-    font-size: 11.5px; color: var(--text2);
+    font-size: 12.5px; color: var(--body);
     border: 1px solid var(--border); background: var(--bg2);
-    padding: 6px 12px; border-radius: 20px; white-space: nowrap;
+    padding: 7px 13px; border-radius: 20px; white-space: nowrap;
     transition: all .15s;
   }
   .contact-links a:hover { color: var(--text3); border-color: var(--text3); }
 
   /* ═══ DASHBOARD GRID ═══ */
   .dashboard {
-    max-width: 1240px; margin: 0 auto;
-    padding: 22px 28px 26px;
+    max-width: 1320px; margin: 0 auto;
+    padding: 26px 30px 28px;
     display: grid;
     grid-template-columns: 1.7fr 1fr;
-    gap: 22px;
+    gap: 24px;
     align-items: start;
   }
   .panel-title {
-    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    font-size: 12.5px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 1.3px; color: var(--text2);
-    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
   }
   .panel-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  .panel-title .hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: #555f6b; font-size: 10.5px; }
+  .panel-title .hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: #6b7480; font-size: 11.5px; }
 
   /* ─── Experience cards (compact, clickable, architecture-forward) ─── */
   .exp-card {
@@ -89,45 +90,45 @@
     border: 1px solid var(--border);
     border-left: 3px solid var(--c);
     border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
     transition: transform .15s, border-color .15s, background .15s;
   }
   .exp-card:hover { transform: translateY(-2px); background: var(--bg3); border-color: var(--c); }
   .exp-card:last-child { margin-bottom: 0; }
   .exp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .exp-titles { min-width: 0; }
-  .exp-role { font-size: 14.5px; font-weight: 700; color: var(--text); }
-  .exp-company { font-size: 12px; color: var(--c2); font-weight: 500; }
-  .exp-dates { font-size: 11px; color: var(--text2); text-align: right; white-space: nowrap; padding-top: 2px; }
+  .exp-role { font-size: 17px; font-weight: 700; color: var(--text); }
+  .exp-company { font-size: 13.5px; color: var(--c2); font-weight: 500; margin-top: 1px; }
+  .exp-dates { font-size: 12.5px; color: var(--text2); text-align: right; white-space: nowrap; padding-top: 2px; }
 
   .exp-arch {
-    font-size: 12px; color: var(--text2); line-height: 1.6;
-    margin: 10px 0; padding: 8px 12px;
+    font-size: 13.5px; color: var(--body); line-height: 1.65;
+    margin: 12px 0; padding: 10px 14px;
     background: var(--bg); border-radius: 6px; border-left: 2px solid var(--c);
   }
-  .exp-arch b { color: var(--c2); font-weight: 600; }
+  .exp-arch b { color: var(--c2); font-weight: 700; }
 
-  .exp-bullets { list-style: none; margin: 0 0 10px; }
+  .exp-bullets { list-style: none; margin: 0 0 12px; }
   .exp-bullets li {
-    position: relative; padding: 4px 0 4px 16px;
-    font-size: 12.3px; color: var(--text2); line-height: 1.55;
+    position: relative; padding: 5px 0 5px 18px;
+    font-size: 14px; color: var(--body); line-height: 1.6;
   }
   .exp-bullets li::before {
-    content: ''; position: absolute; left: 0; top: 11px;
-    width: 5px; height: 5px; border-radius: 50%; background: var(--c);
+    content: ''; position: absolute; left: 0; top: 13px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--c);
   }
-  .exp-bullets li b { color: var(--text); font-weight: 600; }
+  .exp-bullets li b { color: var(--text); font-weight: 700; }
 
   .exp-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .exp-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .exp-tags .tags-label { font-size: 10.3px; color: var(--text2); font-weight: 600; margin-right: 2px; }
+  .exp-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .exp-tags .tags-label { font-size: 11.5px; color: var(--text2); font-weight: 600; margin-right: 2px; }
   .exp-tags span.skill {
-    font-size: 11px; font-weight: 600; padding: 3px 11px; border-radius: 20px;
+    font-size: 12.5px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
     background: color-mix(in srgb, var(--c) 16%, var(--bg)); border: 1px solid var(--c); color: var(--c2);
   }
   .view-link {
-    font-size: 11.5px; font-weight: 600; color: var(--c2);
+    font-size: 13px; font-weight: 600; color: var(--c2);
     white-space: nowrap; display: flex; align-items: center; gap: 4px;
   }
   .exp-card:hover .view-link { text-decoration: underline; }
@@ -140,35 +141,35 @@
   /* ─── Sidebar ─── */
   .side-block {
     background: var(--bg2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
   }
   .side-block:last-child { margin-bottom: 0; }
-  .skill-row { font-size: 11.8px; line-height: 1.65; margin-bottom: 5px; }
+  .skill-row { font-size: 13.5px; line-height: 1.7; margin-bottom: 7px; }
   .skill-row:last-child { margin-bottom: 0; }
-  .skill-row b { color: var(--text); font-weight: 600; }
-  .skill-row span { color: var(--text2); }
+  .skill-row b { color: var(--text); font-weight: 700; }
+  .skill-row span { color: var(--body); }
 
-  .edu-item { font-size: 12px; margin-bottom: 9px; }
+  .edu-item { font-size: 13px; margin-bottom: 11px; }
   .edu-item:last-child { margin-bottom: 0; }
-  .edu-item .deg { font-weight: 700; color: var(--text); font-size: 12.3px; }
-  .edu-item .sch { color: var(--text3); font-size: 11px; }
-  .edu-item .dt  { color: var(--text2); font-size: 10.7px; }
+  .edu-item .deg { font-weight: 700; color: var(--text); font-size: 14px; }
+  .edu-item .sch { color: var(--text3); font-size: 12.5px; }
+  .edu-item .dt  { color: var(--text2); font-size: 12px; }
 
   .agent-block { border-color: var(--agent); background: var(--agent-bg); }
-  .agent-block .panel-title-inline { font-size: 11.5px; font-weight: 700; color: #f0abfc; margin-bottom: 6px; }
-  .agent-block > p { font-size: 11.8px; color: #d9a8e0; line-height: 1.6; margin-bottom: 10px; }
+  .agent-block .panel-title-inline { font-size: 13.5px; font-weight: 700; color: #f7bdff; margin-bottom: 8px; line-height: 1.4; }
+  .agent-block > p { font-size: 13.5px; color: #e2bce8; line-height: 1.65; margin-bottom: 12px; }
   .agent-list { list-style: none; }
   .agent-list li {
-    font-size: 11.4px; color: #d9a8e0; line-height: 1.6;
-    padding: 7px 0; border-bottom: 1px solid rgba(240,171,252,0.14);
+    font-size: 13px; color: #e2bce8; line-height: 1.65;
+    padding: 9px 0; border-bottom: 1px solid rgba(240,171,252,0.14);
   }
   .agent-list li:last-child { border-bottom: none; padding-bottom: 0; }
-  .agent-list li b { color: #f0abfc; font-weight: 600; }
+  .agent-list li b { color: #f7bdff; font-weight: 700; }
 
   footer.bottom {
-    text-align: center; padding: 16px 24px 22px;
+    text-align: center; padding: 18px 24px 24px;
     border-top: 1px solid var(--border);
-    color: var(--text2); font-size: 11.5px;
+    color: var(--text2); font-size: 13px;
   }
   footer.bottom a { margin: 0 6px; }
 
@@ -242,7 +243,8 @@
       <div class="exp-arch">
         <b>Architecture:</b> 15-microservice platform on a shared Maven/OAuth2/observability backbone —
         custom OAuth2/JWT authorization server, a Kafka event bus decoupling inter-service and async
-        workflows, and Kubernetes across dev/preprod/prod for 20+ services.
+        workflows, and Kubernetes across dev/preprod/prod for 20+ services, shipped through a GitOps
+        pipeline with policy-gated, progressive (canary/blue-green) rollouts.
       </div>
       <ul class="exp-bullets">
         <li><b>Plan of Record (POR):</b> architected the 15-service source of truth for internet product data, consumed org-wide by Product, Billing, Engineering &amp; Provisioning.</li>
